@@ -1,0 +1,55 @@
+import {selectOption} from '../select';
+import fs from 'node:fs';
+import {test,expect,type Page} from '@playwright/test';
+import {fixture} from '../fixtures';
+async function importRepo(page:Page){await page.goto('/');await page.getByRole('textbox',{name:'Repository URL'}).fill('https://github.com/fixture/reef');await page.getByRole('button',{name:'新增水族箱'}).click();await expect(page.locator('canvas')).toBeVisible();await expect(page.locator('.xp')).toContainText('1000 XP');}
+async function snapshot(page:Page){return page.evaluate(async()=>{const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('code-aquarium-v1');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});const result:Record<string,unknown>={};for(const name of ['repositories','snapshots','aquariums','rewardLedger','events','syncStates','fish'])result[name]=await new Promise(resolve=>{const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>resolve(r.result);});db.close();return result;});}
+test('real product fixture journey, 50 fish, state-preserving lighting and reload',async({page},info)=>{
+ let apiRequests=0;page.on('request',r=>{if(r.url().startsWith('https://api.github.com'))apiRequests++;});await fixture(page);await importRepo(page);await expect(page.locator('.stats')).toContainText('Fixture Build');await expect(page.locator('canvas')).toHaveAttribute('data-scene',/positions/);const before=await snapshot(page),networkBefore=apiRequests,phaseBefore=JSON.parse((await page.locator('canvas').getAttribute('data-scene'))!).phase;
+ await selectOption(page.getByRole('combobox',{name:'Aquarium Lighting',exact:true}),'daylight');await selectOption(page.getByRole('combobox',{name:'Dashboard Theme',exact:true}),'light');await page.waitForTimeout(950);const after=await snapshot(page);expect(after).toEqual(before);expect(apiRequests).toBe(networkBefore);const scene=JSON.parse((await page.locator('canvas').getAttribute('data-scene'))!);expect(scene.blend).toBe(0);expect(scene.phase).toBeGreaterThan(phaseBefore);fs.writeFileSync(`artifacts/${process.env.UAT_EVIDENCE_PREFIX||''}state-invariance-${info.project.name}.json`,JSON.stringify({kind:'Fixture-only complete seven-store field comparison',before,after,equal:true,apiRequestsDuringSwitch:apiRequests-networkBefore,phaseBefore,phaseAfter:scene.phase},null,2));
+ await page.getByRole('button',{name:'Aquarium',exact:true}).click();await expect(page.locator('.app')).toHaveAttribute('data-theme','light');await page.screenshot({path:`artifacts/${process.env.UAT_EVIDENCE_PREFIX||''}${info.project.name}-aquarium.png`,fullPage:true});
+ await page.reload();await expect(page.getByRole('combobox',{name:'Aquarium Lighting',exact:true})).toHaveAttribute('data-value','daylight');await expect(page.getByRole('combobox',{name:'Dashboard Theme',exact:true})).toHaveAttribute('data-value','light');expect(await snapshot(page)).toEqual(before);
+ await page.getByRole('button',{name:'Hybrid',exact:true}).click();await page.getByRole('button',{name:/#1 <img/}).click();await expect(page.getByRole('dialog')).toBeVisible();expect(await page.locator('dialog img').count()).toBe(0);await page.getByRole('button',{name:'關閉魚隻詳情'}).click();
+ await expect(page.getByRole('button',{name:/重新同步/})).toBeDisabled();await expect(page.getByRole('alert')).toHaveCount(0);expect(await snapshot(page)).toEqual(before);
+ await page.getByRole('button',{name:'查看活動紀錄 ↗'}).click();await expect(page.locator('.timeline')).toContainText('初始快照');
+});
+test('reduced motion, narrow layout and keyboard interaction',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await fixture(page);await importRepo(page);await page.setViewportSize({width:320,height:800});await selectOption(page.getByRole('combobox',{name:'Aquarium Lighting',exact:true}),'daylight');await page.waitForTimeout(100);const one=JSON.parse((await page.locator('canvas').getAttribute('data-scene'))!);await page.waitForTimeout(150);const two=JSON.parse((await page.locator('canvas').getAttribute('data-scene'))!);expect(one.phase).toBe(two.phase);expect(two.blend).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+ await page.getByRole('button',{name:/#1 <img/}).press('Enter');await expect(page.getByRole('dialog')).toBeVisible();
+});
+test('inaccessible repo is an error, never a fake aquarium',async({page})=>{
+ await page.route('https://api.github.com/**',r=>r.fulfill({status:404,body:'{}'}));await page.goto('/');await page.getByRole('textbox',{name:'Repository URL'}).fill('https://github.com/fixture/private');await page.getByRole('button',{name:'新增水族箱'}).click();await expect(page.getByRole('alert')).toContainText('404');expect((await snapshot(page)).repositories).toEqual([]);
+});
+test('preference write failure is explicit and game fields remain intact',async({page})=>{
+ await fixture(page);await importRepo(page);const before=await snapshot(page);
+ await page.evaluate(()=>{const original=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(value,...args){if(this.name==='settings'&&value.key==='appearance')throw new DOMException('Injected test quota','QuotaExceededError');return original.call(this,value,...args);};});
+ await selectOption(page.getByRole('combobox',{name:'Dashboard Theme',exact:true}),'light');await expect(page.getByRole('alert')).toContainText('無法保存');await expect(page.locator('.app')).toHaveAttribute('data-theme','light');expect(await snapshot(page)).toEqual(before);await page.reload();await expect(page.getByRole('combobox',{name:'Dashboard Theme',exact:true})).toHaveAttribute('data-value','dark');
+});
+
+test('two repository isolation, duplicate navigation and confirmed local deletion',async({page})=>{
+ await fixture(page,8);await importRepoWithoutXP(page,'fixture/reef');const first=await snapshot(page);
+ await page.getByRole('link',{name:'水族箱總覽',exact:true}).click();await page.getByRole('textbox',{name:'Repository URL'}).fill('https://github.com/fixture/lagoon');await page.getByRole('button',{name:'新增水族箱'}).click();await expect(page.getByRole('combobox',{name:'切換專案'})).toHaveAttribute('data-value','456');
+ const second=await snapshot(page);expect((second.repositories as unknown[]).length).toBe(2);
+ await page.getByRole('link',{name:'水族箱總覽',exact:true}).click();await page.getByRole('textbox',{name:'Repository URL'}).fill('https://github.com/fixture/reef');await page.getByRole('button',{name:'新增水族箱'}).click();await expect(page.getByRole('combobox',{name:'切換專案'})).toHaveAttribute('data-value','123');expect(await snapshot(page)).toEqual(second);
+ await page.getByRole('link',{name:'水族箱總覽',exact:true}).click();page.once('dialog',d=>d.accept());await page.locator('.project').filter({has:page.getByRole('heading',{name:'fixture/reef',exact:true})}).getByRole('button',{name:'移除本機資料'}).click();await expect(page.locator('.project')).toHaveCount(1);
+ const remaining=await snapshot(page);for(const [store,rows] of Object.entries(remaining)){expect(rows).toEqual((second[store] as {id?:number;repoId?:number}[]).filter(r=>(store==='repositories'?r.id:r.repoId)===456));}expect((first.repositories as unknown[]).length).toBe(1);
+});
+async function importRepoWithoutXP(page:Page,name:string){await page.goto('/');await page.getByRole('textbox',{name:'Repository URL'}).fill(`https://github.com/${name}`);await page.getByRole('button',{name:'新增水族箱'}).click();await expect(page.locator('canvas')).toBeVisible();}
+
+test('bounded initial follow-up, two tabs and hidden-page scheduler',async({page,context})=>{
+ await page.clock.install();let requests=0;page.on('request',r=>{if(r.url().startsWith('https://api.github.com'))requests++;});await fixture(page);await importRepo(page);
+ await page.clock.fastForward(90000);await expect.poll(async()=>((await snapshot(page)).repositories as {followup:boolean}[])[0].followup).toBe(false);expect(requests).toBe(10);
+ const settled=await snapshot(page),other=await context.newPage();await other.clock.install({time:new Date(await page.evaluate(()=>Date.now()))});await fixture(other);await other.goto('/#/projects/123');await expect(other.locator('canvas')).toBeVisible();await expect(other.getByRole('button',{name:/重新同步/})).toBeDisabled();await expect(other.getByRole('alert')).toHaveCount(0);
+ await other.clock.fastForward(61000);await other.getByRole('button',{name:'重新同步',exact:true}).click();await expect(other.getByRole('button',{name:/重新同步/})).toBeDisabled();expect((await snapshot(other)).rewardLedger).toEqual(settled.rewardLedger);expect((await snapshot(other)).aquariums).toEqual(settled.aquariums);
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});const before=requests;await page.clock.fastForward(660000);await page.waitForTimeout(100);expect(requests).toBe(before);await other.close();
+});
+
+test('anchored menus align, preserve game data, and support keyboard and settings',async({page},info)=>{
+ await fixture(page,6);await importRepoWithoutXP(page,'fixture/reef');const before=await snapshot(page);
+ for(const name of ['Dashboard Theme','Aquarium Lighting','切換專案']){
+  const control=page.getByRole('combobox',{name,exact:true});await control.click();const menu=page.getByRole('listbox',{name,exact:true});await expect(menu).toBeVisible();const a=(await control.boundingBox())!,b=(await menu.boundingBox())!;expect(Math.abs(a.x-b.x)).toBeLessThan(1);expect(Math.abs(a.width-b.width)).toBeLessThan(1);expect(Math.abs(b.y-a.y-a.height-8)).toBeLessThan(1);await control.press('Escape');await expect(menu).toBeHidden();
+ }
+ const theme=page.getByRole('combobox',{name:'Dashboard Theme',exact:true});await theme.focus();await theme.press('Enter');await theme.press('End');await theme.press('Enter');await expect(page.locator('.app')).toHaveAttribute('data-theme','light');expect(await snapshot(page)).toEqual(before);
+ await page.getByRole('combobox',{name:'Aquarium Lighting',exact:true}).click();await page.screenshot({path:`artifacts/uat-menu-${info.project.name}.png`});await page.getByRole('heading',{level:1}).click();await expect(page.getByRole('listbox')).toBeHidden();
+ await page.getByRole('link',{name:'設定與資料',exact:true}).click();await selectOption(page.getByRole('combobox',{name:'同步頻率',exact:true}),'15');await expect.poll(()=>page.evaluate(()=>new Promise(resolve=>{const r=indexedDB.open('code-aquarium-v1');r.onsuccess=()=>{const db=r.result,q=db.transaction('settings').objectStore('settings').get('appearance');q.onsuccess=()=>{resolve(q.result?.value?.interval);db.close();};};}))).toBe(15);await page.reload();await expect(page.getByRole('combobox',{name:'同步頻率',exact:true})).toHaveAttribute('data-value','15');await page.setViewportSize({width:320,height:800});await page.getByRole('combobox',{name:'同步頻率',exact:true}).click();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);await page.getByRole('combobox',{name:'同步頻率',exact:true}).press('Tab');await expect(page.getByRole('listbox')).toBeHidden();
+});

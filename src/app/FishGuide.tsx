@@ -1,0 +1,29 @@
+import {useEffect,useId,useRef,useState} from 'react';
+import {speciesLabels,rewardPolicy as xp,decorationRules} from '../domain/gameConfig';
+import {speciesNames,type Issue} from '../domain/types';
+import {stage} from '../domain/rules';
+import {fishRows,loadSprites} from '../aquarium/sprites';
+const english=['Pufferfish','Angelfish','Blue Tang','Betta','Clownfish','Goldfish'];
+const activities=['修復問題與缺陷','測試與品質驗證','重構與技術債整理','介面與使用體驗設計','新功能與改善','其他開發活動與文件'];
+function Artwork({species,juvenile=false,object}:{species?:number;juvenile?:boolean;object?:number}){
+ const ref=useRef<HTMLCanvasElement>(null),[failed,setFailed]=useState(false);
+ useEffect(()=>{let cancelled=false;loadSprites().then(({sprites,objects})=>{if(cancelled||!ref.current)return;const ctx=ref.current.getContext('2d')!;ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,180,110);let x:number,y:number;const w=512;let h=512;let source=objects;if(species!==undefined){source=sprites;x=juvenile?512:0;const row=fishRows[species];y=row[0];h=row[1]-row[0];}else{x=(object!%3)*512;y=Math.floor(object!/3)*512;}const scale=Math.min(160/w,90/h)*(juvenile?.72:1);ctx.drawImage(source,x,y,w,h,(180-w*scale)/2,(110-h*scale)/2,w*scale,h*scale);}).catch(()=>{if(!cancelled)setFailed(true);});return()=>{cancelled=true;};},[species,juvenile,object]);
+ const label=species!==undefined?`${speciesNames[species]}${juvenile?'幼魚':'成魚'}`:object===5?'魚卵':decorationRules[object!].name;
+ return <figure><canvas ref={ref} width={180} height={110} role="img" aria-label={label}/><figcaption>{failed?'素材載入失敗，請重新開啟圖鑑':species!==undefined?juvenile?'幼魚':'成魚':label}</figcaption></figure>;
+}
+// Stage examples use the actual stage() mapping; no alternative lifecycle calculator.
+const example={state:'open',labels:[],reason:null} as unknown as Issue;
+const lifecycle=[{name:'魚卵',stage:stage(example),description:'Open，沒有 in-progress Label。'},{name:'幼魚',stage:stage({...example,labels:['in-progress']}),description:'Open 且有 in-progress Label；僅是狀態訊號，不代表 AI 即時執行。'},{name:'成魚',stage:stage({...example,state:'closed',reason:'completed'}),description:'Issue 關閉原因為 Completed。'}];
+export function FishGuide(){
+ const dialog=useRef<HTMLDialogElement>(null),entry=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),id=useId(),[open,setOpen]=useState(false);
+ useEffect(()=>{if(open){dialog.current?.showModal();close.current?.focus();}},[open]);
+ const dismiss=()=>dialog.current?.close();
+ return <><button ref={entry} className="fish-guide-entry" type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}>魚類圖鑑 <span aria-hidden="true">↗</span></button><dialog ref={dialog} className="fish-guide" aria-labelledby={`${id}-title`} aria-describedby={`${id}-intro`} onKeyDown={e=>{if(e.key!=='Tab')return;const nodes=[...e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]),[tabindex="0"]')];const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}} onCancel={e=>{e.preventDefault();dismiss();}} onClose={()=>{setOpen(false);entry.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();}}}>
+ {open&&<><div className="guide-heading"><div><small>A LITTLE FIELD GUIDE</small><h2 id={`${id}-title`}>魚類圖鑑</h2></div><button ref={close} type="button" aria-label="關閉魚類圖鑑" onClick={dismiss}>✕</button></div><div className="guide-body" tabIndex={0} role="region" aria-label="圖鑑內容"><p id={`${id}-intro`} className="muted">每一種魚，都是開發留下的足跡。這裡說明同一個水族箱的既有規則。</p>
+ <section aria-labelledby={`${id}-species`}><h3 id={`${id}-species`}>六種魚，六種開發日常</h3><p>Label 不分大小寫；同時符合多類時，依下方 1 → 6 的優先順序判定。首次分類後魚種固定，後來改 Label 不會換魚種。</p><div className="guide-fish-grid">{speciesNames.map((name,i)=><article className="guide-fish-card" key={name}><div className="guide-fish-title"><span className="guide-priority">{i+1}</span><h4>{name}<small lang="en">{english[i]}</small></h4></div><div className="guide-art-pair"><Artwork species={i}/><Artwork species={i} juvenile/></div><p>{activities[i]}</p><div className="guide-labels">{i<speciesLabels.length?speciesLabels[i].map(label=><code key={label}>{label}</code>):<span>無上述匹配（包含 docs）</span>}</div></article>)}</div></section>
+ <section aria-labelledby={`${id}-growth`}><h3 id={`${id}-growth`}>從一顆卵，慢慢長大</h3><div className="guide-lifecycle"><Artwork object={5}/><ol>{lifecycle.map(s=><li key={s.stage}><strong>{s.name}</strong> <code>{s.stage}</code><p>{s.description}</p></li>)}</ol></div><p>Not Planned 會封存；未知關閉原因顯示 Unknown，不當成完成，也不發 XP。重開後依目前 Label 回到魚卵或幼魚，原獎勵不扣回；再次完成不重複領獎。</p></section>
+ <section aria-labelledby={`${id}-xp`}><h3 id={`${id}-xp`}>把成果，累積成成長</h3><dl className="guide-xp"><div><dt>完成 Issue</dt><dd>+{xp.issue} XP</dd></div><div><dt>合併 PR</dt><dd>+{xp.pr} XP</dd></div><div><dt>合格 Commit</dt><dd>+{xp.commit} XP</dd></div></dl><ul><li>每個 Repository、每個 UTC 日，最多 {xp.dailyCommitLimit} 筆 Commit 可計 XP；預設分支的 merge commit（多個 parents）與可辨識 Bot 不計分。</li><li>初始只計 T0 前近 {xp.initialDays} 日的合格完成／合併／Commit，初始上限 {xp.initialCap} XP。依事件日期、種類及 ID 排序，可能只發部分 XP 或 0 XP，仍保存帳本避免重發。</li><li>初始獎勵來源未取得時保留批次等待補同步；截斷會顯示缺口。晚到初始候選只使用剩餘 cap，不追回已發獎勵；已結算且無缺口來源的舊歷史回填不補獎。</li><li>獎勵依唯一資源記錄，重複同步不重發。Commit 超過當日上限也記錄零額；資料有限，不代表 GitHub 完整歷史。</li></ul></section>
+ <section aria-labelledby={`${id}-decor`}><h3 id={`${id}-decor`}>為珊瑚礁，留一件紀念</h3><p>依符合既有時間範圍、已觀測並保存的唯一合併 PR 計數（初始範圍為 T0 前近 {xp.initialDays} 日，後續合併持續累計），不是 GitHub 完整歷史。即使 XP 因上限為 0，合格合併仍可計裝飾；固定位置自動放置，不另設等級解鎖。</p><div className="guide-decor-grid">{decorationRules.map((d,i)=><article key={d.name}><Artwork object={i}/><strong>{d.merged} 個合併 PR</strong></article>)}</div></section>
+ </div></>}
+ </dialog></>;
+}

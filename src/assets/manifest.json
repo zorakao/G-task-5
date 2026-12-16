@@ -1,0 +1,58 @@
+{
+  "style": "Premium Cozy Japanese Aquarium",
+  "author": "AI generation directed by Codex",
+  "source": "built-in image_gen, 2026-12-14; existing approved background reused",
+  "fishRowsPixels": [
+    [
+      0,
+      238
+    ],
+    [
+      238,
+      565
+    ],
+    [
+      565,
+      779
+    ],
+    [
+      779,
+      1045
+    ],
+    [
+      1045,
+      1250
+    ],
+    [
+      1250,
+      1536
+    ]
+  ],
+  "adultColumn": [
+    0,
+    512
+  ],
+  "juvenileColumn": [
+    512,
+    1024
+  ],
+  "alphaProcessing": "Runtime low-alpha cleanup, threshold100; original source preserved",
+  "animation": "procedural tail strips, independent juvenile artwork",
+  "files": [
+    {
+      "file": "src/assets/fish-atlas.png",
+      "sha256": "048f0aea29462f1da03556febb39a21c91fe3a84eab6810b2612cbd6b1a065cd",
+      "bytes": 2375902
+    },
+    {
+      "file": "src/assets/environment-atlas.png",
+      "sha256": "c25800c365bc75b905676f7f5b60c2412f78c6b820c8e018566247d3583c9efb",
+      "bytes": 2072439
+    },
+    {
+      "file": "src/assets/background.jpg",
+      "sha256": "b24fa610d642a58abc81c65cfa6351c47c341d041c6dd8f03c69421ce6d55be0",
+      "bytes": 174097
+    }
+  ]
+}

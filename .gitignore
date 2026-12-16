@@ -1,0 +1,72 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm/
+.pnpm-store/
+
+# Generated builds and tool caches
+/dist/
+/build/
+/.vite/
+/.cache/
+*.tsbuildinfo
+
+# Generated test output
+/coverage/
+/playwright-report/
+/test-results/
+
+# Secrets and machine-specific environment settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+!.env.*.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local authentication and cloud credentials
+.npmrc
+.netrc
+.pypirc
+.aws/
+.ssh/
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.ppk
+
+# Local runtime output and scratch files
+/logs/
+/tmp/
+/temp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS and editor-local metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*.local.json
+
+# Keep design sources, generated art assets, handoff references,
+# and authored validation reports under version control.
+
+# Public checkout generated output and non-public source boundaries
+/artifacts/
+/references/
+/docs/engineering/
+/docs/design/
+/docs/verification/
+/private/
