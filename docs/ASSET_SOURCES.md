@@ -11,6 +11,8 @@ Premium Cozy Japanese Aquarium美術以AI圖像生成製作，經使用者視覺
 
 C+Lavender Moon保留柔和銀紫光束、少量浮游微光與水底漣漪；未新增其他發光方案。C2原始PNG未做有損壓縮；不降低Sprite清晰度。背景生成有供應商標準內容來源/憑證metadata，公開CA憑證不是產品登入金鑰。
 
-原始碼/美術保留適用權利，不授予額外轉授權、不採本專案MIT或其他開源授權；第三方React/Dexie/Zod等依其原始授權，npm安裝內LICENSE/package.json及lock提供來源。若另行分發binary bundle，仍須核對第三方notice要求。這不是網站部署或授權排他保證。
+原始碼/美術保留適用權利，不授予額外轉授權、不採本專案MIT或其他開源授權；第三方React/Dexie/Zod等依其原始授權，npm安裝內LICENSE/package.json及lock提供來源。網站建置會分發JavaScript bundle；第三方授權條款隨靜態資源一併提供：
+
+[react](../public/licenses/react-LICENSE.txt), [react-dom](../public/licenses/react-dom-LICENSE.txt), [react-router](../public/licenses/react-router-LICENSE.txt), [react-router-dom](../public/licenses/react-router-dom-LICENSE.txt), [scheduler](../public/licenses/scheduler-LICENSE.txt), [dexie](../public/licenses/dexie-LICENSE.txt), [zod](../public/licenses/zod-LICENSE.txt), [cookie](../public/licenses/cookie-LICENSE.txt), [set-cookie-parser](../public/licenses/set-cookie-parser-LICENSE.txt), [@types/react](../public/licenses/@types-react-LICENSE.txt), [csstype](../public/licenses/csstype-LICENSE.txt)；[Dexie NOTICE](../public/licenses/dexie-NOTICE.txt)。這不是網站部署或授權排他保證。
 
 新C2作品截圖為隔離Fixture、非GitHub真實活動；舊V1.0真實GitHub展示與Fixture均在README分別標示。測試沒有建立假遠端活動。

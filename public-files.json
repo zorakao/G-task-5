@@ -2,6 +2,12 @@
   "version": "1.1.0",
   "files": [
     {
+      "path": ".github/workflows/deploy-pages.yml",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "073e85cbb81d48a855e5e8aa616a49ac3da54562cac061be7c03768de882ccf9"
+    },
+    {
       "path": ".gitignore",
       "class": "B",
       "reviewedDerivative": true,
@@ -35,7 +41,7 @@
       "path": "docs/ASSET_SOURCES.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "4a2bf942d570945c4890bca3d1f9d34a1169dfc9692d9f2b8c4c3422e055b1e5"
+      "sha256": "ac03f774c833dc61acec8ff9f22bfa683917cc10f5bb51ab24145d6d58ffe67d"
     },
     {
       "path": "docs/FEATURES.md",
@@ -113,7 +119,7 @@
       "path": "index.html",
       "class": "A",
       "reviewedDerivative": false,
-      "sha256": "dc215a086026b9c3acf5272da0d26116112cc54ac3631711d1fabbf5dd0aec36"
+      "sha256": "b913f7f0f7d4bd81730cb4d9002205ccfc4678056a5dd09afefa32aaf9f8ad50"
     },
     {
       "path": "package-lock.json",
@@ -131,7 +137,7 @@
       "path": "playwright.config.ts",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "e87d107eb126c51b4976ab5d64cadf6b75c39db3c8a2a86dffeb78b1db0faf89"
+      "sha256": "9dd0c5db4549410ea4f493e7d8e731938a02293ed9e74a09b78642b5b79b9edd"
     },
     {
       "path": "public-files.json",
@@ -144,6 +150,78 @@
       "class": "A",
       "reviewedDerivative": false,
       "sha256": "538db6386e4cf77c658680a92b828ab92057d62bfb65ba87805426222bde40ff"
+    },
+    {
+      "path": "public/licenses/@types-react-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "public/licenses/cookie-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
+    },
+    {
+      "path": "public/licenses/csstype-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+    },
+    {
+      "path": "public/licenses/dexie-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+    },
+    {
+      "path": "public/licenses/dexie-NOTICE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "6176d2e8a3fd8a881828a1a27bbcc5a9e03a75f437ce3c4ddbedd94fdac475c1"
+    },
+    {
+      "path": "public/licenses/react-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "public/licenses/react-dom-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "public/licenses/react-router-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49"
+    },
+    {
+      "path": "public/licenses/react-router-dom-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49"
+    },
+    {
+      "path": "public/licenses/scheduler-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "public/licenses/set-cookie-parser-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "c5c6c5183a789d122f267c405f685037efb87e27fcde28ab1dd7378a2d2f5962"
+    },
+    {
+      "path": "public/licenses/zod-LICENSE.txt",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
     },
     {
       "path": "scripts/check-contrast.mjs",
@@ -185,7 +263,7 @@
       "path": "scripts/validate-public.py",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "c4afc37e241e55c3ec24c0989ff5723a00267a90b50fcd5e1763639129b7f3fd"
+      "sha256": "b697623eccc95ae115b2a23d2ae3f562c55d1dfdd2354abfb2dccda6a6f04c8b"
     },
     {
       "path": "src/app/App.tsx",
@@ -398,6 +476,12 @@
       "sha256": "cac86f1e75ff54c4c90361e8ae5f3c37cf0285840fd9342c599b379ae3104ce2"
     },
     {
+      "path": "tests/e2e/pages.spec.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "a2a34bd70a64a6ea209ffd15556b546f44bb1b826e997466e0bada458b0d3834"
+    },
+    {
       "path": "tests/e2e/post-uat.spec.ts",
       "class": "B",
       "reviewedDerivative": true,
@@ -467,7 +551,7 @@
       "path": "vite.config.ts",
       "class": "A",
       "reviewedDerivative": false,
-      "sha256": "c3ce73ae190a7afa32d6d8b3dbfd26468524981a90130cb39916cc91a9d3e408"
+      "sha256": "9c94451a8ffcfd8bcede2f04b736c5442e64bd762f562ad118ceda9b1c4c170c"
     }
   ],
   "historicalPublicBaseline": {
@@ -534,5 +618,5 @@
       "vite.config.ts": "c3ce73ae190a7afa32d6d8b3dbfd26468524981a90130cb39916cc91a9d3e408"
     }
   },
-  "policy": "Unknown files denied; public history retained, no private history permitted."
+  "policy": "Unknown files denied; public history retained, no private history permitted. Pages deploys only dist from public main."
 }

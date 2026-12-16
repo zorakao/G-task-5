@@ -20,7 +20,7 @@ def validate(root=ROOT):
         except UnicodeDecodeError:continue
         if f!='scripts/validate-public.py':
             if f!='.gitignore' and re.search(r'/Users/|/home/|/private/|/var/folders/|file://|[A-Z]:\\Users\\',t):errors.append('Local absolute path: '+f)
-            if re.search(r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',t.replace('https://user:password@github.com/','https://github.com/')):errors.append('Email-like value: '+f)
+            if not f.startswith('public/licenses/') and re.search(r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',t.replace('https://user:password@github.com/','https://github.com/')):errors.append('Email-like value: '+f)
             if re.search(r'(?i)(?:gh[pousr]_[a-z0-9]{20,}|github_pat_[a-z0-9_]{20,}|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----)',t):errors.append('Credential-like value: '+f)
             if re.search(r'(?:docs/engineering/|references/Code-Aquarium|docs/design/|docs/verification/)',t) and f!='.gitignore':errors.append('Private source reference: '+f)
         if p.suffix=='.md':
