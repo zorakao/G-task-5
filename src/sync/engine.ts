@@ -1,3 +1,4 @@
+import {SyncCancelledError,throwIfCancelled} from './cancellation';
 import {cooldownKey,cooldownSeconds,SyncCooldownError} from './cooldown';
 import {db} from '../db/database';
 import {get,APIError,type RequestContext} from '../github/client';
@@ -5,7 +6,7 @@ import * as schemas from '../github/schema';
 import {reconcile} from '../domain/rules';
 import {emptyStates,emptySnapshot,speciesNames,level,type Source,type Repo,type Snapshot} from '../domain/types';
 const active=new Map<number,AbortController>();
-export function cancelSync(id:number){active.get(id)?.abort();active.delete(id);}
+export function cancelSync(id:number,reason:'workspace-left'|'removed'|'cleared'='workspace-left'){const controller=active.get(id);controller?.abort(new SyncCancelledError(reason));if(active.get(id)===controller)active.delete(id);}
 function merge<T>(previous:T[],incoming:T[],key:(i:T)=>string|number){const m=new Map(previous.map(i=>[key(i),i]));for(const i of incoming)m.set(key(i),i);return [...m.values()];}
 export async function synchronize(name:string,id?:number,background=false){
  const controller=new AbortController();if(id){if(active.has(id))throw new APIError('同步已在執行');active.set(id,controller);}const ctx:RequestContext={count:0,background,signal:controller.signal};
@@ -27,7 +28,7 @@ export async function synchronize(name:string,id?:number,background=false){
     next[q.s]={...oldState[q.s],status:partial?'partial':'success',lastAttempt:now,lastSuccess:now,cursor:partial?oldState[q.s].cursor:now,gap:partial,initialComplete:true,error:partial?'API 有下一頁；此快照僅包含核准的有限範圍。':undefined};success.add(q.s);
    }catch(e){if(controller.signal.aborted)throw e;next[q.s]={...oldState[q.s],status:e instanceof APIError&&[403,404,429].includes(e.status)?'blocked':'error',lastAttempt:now,error:e instanceof APIError?e.message:'來源格式、連線或逾時錯誤；保留快取。'};}}
   if(!existing&&!success.has('issues'))throw new APIError('必要 Issues 來源未完成，未建立半成品水族箱。');
-  if(controller.signal.aborted)throw new DOMException('已取消','AbortError');
+  throwIfCancelled(controller.signal);
   await db.transaction('rw',[db.repositories,db.snapshots,db.syncStates,db.aquariums,db.rewardLedger,db.events,db.fish],async()=>{
    const current=await db.repositories.get(repo.id);if(existing&&(!current||current.generation!==existing.generation))throw new APIError('專案已移除或替換，拒絕過時同步。');
    // Re-read authoritative rows within the transaction for cross-tab idempotence.
@@ -48,5 +49,5 @@ export async function synchronize(name:string,id?:number,background=false){
    if(!existing)await db.events.put({id:`${repo.id}:initial`,repoId:repo.id,type:'snapshot',title:'初始快照 · 非剛發生事件',occurred:null,observed:now,phase:'initial',xp:0});
   });return repo.id;
  };
- try{return navigator.locks?await navigator.locks.request(`code-aquarium-sync:${id||name}`,{ifAvailable:true},async lock=>{if(!lock)throw new APIError('另一分頁正在同步此專案。');return work();}):await work();}catch(e){if(id&&ctx.count>0&&!controller.signal.aborted){const previous=await db.syncStates.get(id);if(previous)await db.syncStates.put({repoId:id,states:{...previous.states,repo:{...previous.states.repo,status:e instanceof APIError&&[403,404,429].includes(e.status)?'blocked':'error',lastAttempt:new Date().toISOString(),error:e instanceof APIError?e.message:'讀取失敗；保留原快照。'}}});}throw e;}finally{if(id)active.delete(id);for(const [key,value]of active)if(value===controller)active.delete(key);}
+ try{return navigator.locks?await navigator.locks.request(`code-aquarium-sync:${id||name}`,{ifAvailable:true},async lock=>{if(!lock)throw new APIError('另一分頁正在同步此專案。');return work();}):await work();}catch(e){throwIfCancelled(controller.signal);if(id&&ctx.count>0&&!controller.signal.aborted){const previous=await db.syncStates.get(id);if(previous)await db.syncStates.put({repoId:id,states:{...previous.states,repo:{...previous.states.repo,status:e instanceof APIError&&[403,404,429].includes(e.status)?'blocked':'error',lastAttempt:new Date().toISOString(),error:e instanceof APIError?e.message:'讀取失敗；保留原快照。'}}});}throw e;}finally{if(id&&active.get(id)===controller)active.delete(id);for(const [key,value]of active)if(value===controller)active.delete(key);}
 }

@@ -1,3 +1,4 @@
+import {throwIfCancelled} from '../sync/cancellation';
 import {db} from '../db/database';
 export interface Budget{requests:number[];remaining:number|null;reset:number;blockedUntil:number;lastRequest:number}
 export class APIError extends Error{constructor(message:string,public status=0){super(message);}}
@@ -11,10 +12,10 @@ export interface RequestContext{count:number;background:boolean;signal?:AbortSig
 export async function get(path:string,ctx:RequestContext):Promise<{data:any;partial:boolean}>{
  const url=new URL(path,'https://api.github.com');if(url.origin!=='https://api.github.com'||!url.pathname.startsWith('/repos/')||url.username||url.password)throw new APIError('非預期 API URL');
  for(let attempt=0;attempt<2;attempt++){
-  if(ctx.signal?.aborted)throw new DOMException('已取消','AbortError');if(ctx.count>=8)throw new APIError('本輪 8 GET 預算已用完；資料範圍不完整。');await reserve(ctx.background);ctx.count++;
+  throwIfCancelled(ctx.signal);if(ctx.count>=8)throw new APIError('本輪 8 GET 預算已用完；資料範圍不完整。');await reserve(ctx.background);ctx.count++;throwIfCancelled(ctx.signal);
   try{const signal=ctx.signal?AbortSignal.any([ctx.signal,AbortSignal.timeout(15000)]):AbortSignal.timeout(15000);const r=await fetch(url,{method:'GET',credentials:'omit',redirect:'error',headers:{Accept:'application/vnd.github+json'},signal});await updateBudget(r);
    if(!r.ok){if(r.status>=500&&attempt===0){await new Promise(resolve=>setTimeout(resolve,2000));continue;}throw new APIError(r.status===404?'無法存取：專案不存在、私人或無權限（404）。':`GitHub 讀取失敗 (${r.status})`,r.status);}
    if(Number(r.headers.get('content-length'))>5*1024*1024)throw new APIError('來源資料超過 5MiB');const reader=r.body?.getReader();if(!reader)throw new APIError('沒有回應資料');const chunks:Uint8Array[]=[];let size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>5*1024*1024){await reader.cancel();throw new APIError('來源資料超過 5MiB');}chunks.push(value);}const all=new Uint8Array(size);let offset=0;for(const c of chunks){all.set(c,offset);offset+=c.length;}let parsed;try{parsed=JSON.parse(new TextDecoder().decode(all));}catch{throw new APIError('來源 JSON 格式錯誤，保留快取。');}return {data:parsed,partial:!!r.headers.get('link')?.includes('rel="next"')};
-  }catch(e){if(e instanceof APIError||ctx.signal?.aborted||attempt===1)throw e;await new Promise(resolve=>setTimeout(resolve,2000));}
+  }catch(e){throwIfCancelled(ctx.signal);if(e instanceof APIError||attempt===1)throw e;await new Promise(resolve=>setTimeout(resolve,2000));}
  }throw new APIError('來源讀取失敗');
 }

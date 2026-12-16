@@ -1,6 +1,8 @@
+import {drawBackground} from './background';
+import {createMoonlight,paintMoonlight} from './moonlight';
 import {useEffect,useRef} from 'react';
 import type {Aquarium,Fish,Settings} from '../domain/types';
-import backgroundURL from '../assets/background.jpg';
+import backgroundURL from '../assets/background.png';
 import {fishRows as rows,loadSprites} from './sprites';
 function image(url:string){return new Promise<HTMLImageElement>((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url;});}
 export function Scene({aquarium,settings,onFish}:{aquarium:Aquarium;settings:Settings;onFish:(id:number)=>void}){
@@ -9,10 +11,10 @@ export function Scene({aquarium,settings,onFish}:{aquarium:Aquarium;settings:Set
  useEffect(()=>{wake.current();},[aquarium,settings]);
  const positions=useRef<{id:number;x:number;y:number}[]>([]);
  useEffect(()=>{let frame=0,disposed=false,last=0,time=0,blend=latest.current.settings.lighting==='moonlight'?1:0,target=blend,from=blend,transitionStart=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');const samples:number[]=[],intervals:number[]=[];
- Promise.all([image(backgroundURL),loadSprites()]).then(([bg,{sprites,objects}])=>{if(disposed)return;const layers=[false,true].map(night=>{const c=document.createElement('canvas');c.width=960;c.height=600;const x=c.getContext('2d')!;x.drawImage(bg,0,0,960,600);x.globalCompositeOperation='multiply';x.fillStyle=night?'#446779':'#c9d9d3';x.fillRect(0,0,960,600);x.globalCompositeOperation='source-over';if(night){const g=x.createLinearGradient(0,0,0,600);g.addColorStop(0,'#142c4b44');g.addColorStop(1,'#082f4366');x.fillStyle=g;x.fillRect(0,0,960,600);const light=x.createRadialGradient(800,30,0,650,160,450);light.addColorStop(0,'#b6dced26');light.addColorStop(1,'#b6dced00');x.fillStyle=light;x.fillRect(0,0,960,600);}return c;});
+ Promise.all([image(backgroundURL),loadSprites()]).then(([bg,{sprites,objects}])=>{if(disposed)return;const day=document.createElement('canvas');day.width=960;day.height=600;const dx=day.getContext('2d')!;drawBackground(dx,bg);dx.globalCompositeOperation='multiply';dx.fillStyle='#c9d9d3';dx.fillRect(0,0,960,600);const moon=createMoonlight(bg);
  const draw=(stamp:number)=>{if(disposed)return;const canvas=ref.current;if(!canvas)return;const ctx=canvas.getContext('2d')!;const started=performance.now(),{aquarium:a,settings:s}=latest.current;const moving=s.motion&&!reduced.matches&&!document.hidden;if(moving&&last){const delta=Math.min(.05,(stamp-last)/1000);time+=delta;intervals.push(stamp-last);if(intervals.length>600)intervals.shift();}last=stamp;
  const wanted=s.lighting==='moonlight'?1:0;if(wanted!==target){from=blend;target=wanted;transitionStart=stamp;}const p=reduced.matches?1:Math.min(1,(stamp-transitionStart)/850);blend=from+(target-from)*p*p*(3-2*p);
- ctx.imageSmoothingEnabled=false;ctx.drawImage(layers[0],0,0);if(blend){ctx.globalAlpha=blend;ctx.drawImage(layers[1],0,0);ctx.globalAlpha=1;}
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(day,0,0);if(blend)paintMoonlight(ctx,moon,time,blend,moving);
  for(let i=0;i<a.decorations.length;i++){const col=i%3,row=Math.floor(i/3);ctx.drawImage(objects,col*512,row*512,512,512,70+i*160,438,120,120);}
  positions.current=[];const visible=a.fish.filter(f=>['egg','fry','adult'].includes(f.stage)).sort((x,y)=>y.updated.localeCompare(x.updated)||x.id-y.id).slice(0,50);
  visible.forEach((f:Fish,index)=>{const egg=f.stage==='egg',seed=(f.id*0.61803398875)%1;const x=egg?120+(index*37)%720:100+((seed*700+Math.sin(time*.16+seed*6)*65+960)%720),y=egg?530:85+((f.id*47)%350)+Math.sin(time*.7+f.id)*12;positions.current.push({id:f.id,x,y});

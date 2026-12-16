@@ -1,0 +1,5 @@
+import {expect,it} from 'vitest';
+import {SyncCancelledError,throwIfCancelled} from '../src/sync/cancellation';
+import {moonlightPulse,moonlightParameters} from '../src/aquarium/moonlight';
+it('only app-owned lifecycle cancellation is typed expected; unknown abort and timeout remain errors',()=>{const a=new AbortController();a.abort(new SyncCancelledError());expect(()=>throwIfCancelled(a.signal)).toThrow(SyncCancelledError);const b=new AbortController();b.abort();expect(()=>throwIfCancelled(b.signal)).toThrow();expect(b.signal.reason).not.toBeInstanceOf(SyncCancelledError);const c=new AbortController();c.abort(new DOMException('timeout','TimeoutError'));expect(()=>throwIfCancelled(c.signal)).toThrow('timeout');expect(()=>throwIfCancelled(new AbortController().signal)).not.toThrow();});
+it('moonlight breath is slow, periodic, bounded and fixed parameters do not create another clock',()=>{expect(moonlightParameters.period).toBe(16);expect(moonlightPulse(0)).toBeCloseTo(moonlightPulse(16));expect(moonlightPulse(4)).toBeCloseTo(1);expect(moonlightPulse(12)).toBeCloseTo(0);expect(moonlightParameters.rayVariation).toBe(.06);});

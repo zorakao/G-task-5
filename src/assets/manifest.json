@@ -1,7 +1,7 @@
 {
   "style": "Premium Cozy Japanese Aquarium",
   "author": "AI generation directed by Codex",
-  "source": "built-in image_gen, 2026-12-14; existing approved background reused",
+  "source": "Existing fish/decor provenance retained; background C2 built-in generation approved2026-12-16",
   "fishRowsPixels": [
     [
       0,
@@ -50,9 +50,21 @@
       "bytes": 2072439
     },
     {
-      "file": "src/assets/background.jpg",
-      "sha256": "b24fa610d642a58abc81c65cfa6351c47c341d041c6dd8f03c69421ce6d55be0",
-      "bytes": 174097
+      "file": "src/assets/background.png",
+      "sha256": "545397cd56dd97132e2f41c34edfb48703bd20ef0bb1b4ba3ef7b01dab55ce8b",
+      "bytes": 2697670
     }
-  ]
+  ],
+  "background": {
+    "decision": "C2 Refined High-detail Background approved; C+ unchanged",
+    "nativeResolution": [
+      1586,
+      992
+    ],
+    "sampling": "Aspect-preserving contain in960x600, centered; existing backing unchanged",
+    "master": "Approved original PNG is distributed unchanged; source-generation working materials are not part of the product.",
+    "provenance": "Built-in image_gen; original composition/style references, no external purchased assets",
+    "rights": "No additional license grant or exclusive AI copyright guarantee",
+    "cashCostNTD": 0
+  }
 }

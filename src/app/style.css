@@ -41,3 +41,30 @@ header .select-field{min-width:120px}header label:nth-child(2) .select-field{min
 .sync-control button{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sync-wait{color:var(--muted)}.sync-read-error{color:var(--text)}
 @media(max-width:600px){.sync-control{flex-basis:100%}.sync-control small{flex:1;min-width:120px}}
+
+/* AQ-15: the same viewport/Canvas enters the native top layer. */
+.aquarium-viewport{position:relative;min-width:0;color:var(--text);background:var(--panel)}
+.aquarium-stage{min-width:0;min-height:0}.aquarium-controls{position:absolute;right:12px;top:12px;z-index:3;opacity:0;pointer-events:none;transition:opacity 250ms ease;padding-bottom:8px}
+.aquarium-viewport[data-controls-visible=true] .aquarium-controls,.aquarium-controls:has(:focus-visible){opacity:1;pointer-events:auto}
+.fullscreen-toggle{display:grid;place-items:center;width:44px;height:44px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--panel) 80%,transparent);border-color:var(--muted);color:var(--text);box-shadow:0 2px 12px #0003}
+.fullscreen-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fullscreen-tooltip{position:absolute;right:0;top:calc(100% - 8px);max-width:240px;white-space:nowrap;padding:8px 10px;border-radius:8px;font-size:12px;color:var(--text);background:var(--panel);border:1px solid var(--border);opacity:0;pointer-events:none;transition:opacity 250ms ease}
+.aquarium-controls:hover .fullscreen-tooltip,.aquarium-controls:has(:focus-visible) .fullscreen-tooltip{opacity:1;pointer-events:auto}
+.fullscreen-notice{position:absolute;z-index:4;top:64px;right:12px;left:12px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:13px;line-height:1.6}
+.aquarium-viewport:fullscreen{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--aquarium-letterbox);overflow:hidden}
+.aquarium-viewport::backdrop{background:var(--aquarium-letterbox)}
+.aquarium-viewport:fullscreen .aquarium-stage{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.aquarium-viewport:fullscreen .aquarium-stage canvas{flex:none;width:min(100%,calc(var(--aquarium-stage-height,600px)*1.6));height:auto;max-height:100%;aspect-ratio:8/5}
+.aquarium-viewport:fullscreen .aquarium-status{background:var(--panel);max-height:35dvh;overflow:auto}
+.aquarium-viewport:fullscreen .xp{padding:12px 18px}.aquarium-viewport:fullscreen .aquarium-controls{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+@media(any-pointer:coarse),(hover:none){.aquarium-controls{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.aquarium-controls,.fullscreen-tooltip{transition:none}}
+
+/* CR-01 approved immersive fullscreen: normal status remains mounted and visible. */
+.aquarium-viewport:fullscreen .aquarium-status{display:none}
+
+/* CR05: lighting owns native fullscreen letterbox; dashboard tokens stay independent. */
+.aquarium-viewport{--aquarium-letterbox:#0b1426}
+.aquarium-viewport[data-lighting=daylight]{--aquarium-letterbox:#143e40}
+.aquarium-viewport:fullscreen,.aquarium-viewport::backdrop{transition:background-color 850ms ease}
+@media(prefers-reduced-motion:reduce){.aquarium-viewport:fullscreen,.aquarium-viewport::backdrop{transition:none}}
