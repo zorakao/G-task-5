@@ -1,16 +1,16 @@
 # 素材來源與權利
 
-美術方向為Premium Cozy Japanese Aquarium，正式背景、六種成魚／六種獨立幼魚圖集、魚卵與環境裝飾以AI圖像生成製作，再經裁切、透明邊緣處理與人工視覺選擇，供此產品使用。沒有引用第三方遊戲圖片或遠端字型。
+Premium Cozy Japanese Aquarium美術以AI圖像生成製作，經使用者視覺選擇、透明邊緣處理及圖集重用；無購買外部素材、遠端字型或引用第三方遊戲角色，不保證AI素材排他著作權。
 
-| 素材 | 用途 |
+|正式素材|用途|
 |---|---|
-| src/assets/background.jpg | 青瓷水色、沙地、水草與場景；執行期分層光照。 |
-| src/assets/fish-atlas.png | 六成魚／六幼魚；幼魚輪廓與比例獨立，非單純縮小成魚。 |
-| src/assets/environment-atlas.png | 裝飾與魚卵。 |
-| src/assets/manifest.json | 尺寸、裁切與檔案SHA-256，供素材完整性核對。 |
+|src/assets/background.png|C2原生1586×992 PNG，等比例contain、960×600 backing，2697670bytes；SHA256545397cd56dd97132e2f41c34edfb48703bd20ef0bb1b4ba3ef7b01dab55ce8b。|
+|src/assets/fish-atlas.png|六成魚與六獨立幼魚；既有Sprite/魚尾動畫。|
+|src/assets/environment-atlas.png|既有魚卵與裝飾。|
+|src/assets/manifest.json|素材hash、尺寸、圖集裁切及來源摘要。|
 
-原圖有低alpha色暈，Canvas以既有透明度閾值處理後渲染；不宣稱來源圖完全無瑕。尾部條帶變形提供基本游動，沒有引入大型引擎。
+C+Lavender Moon保留柔和銀紫光束、少量浮游微光與水底漣漪；未新增其他發光方案。C2原始PNG未做有損壓縮；不降低Sprite清晰度。背景生成有供應商標準內容來源/憑證metadata，公開CA憑證不是產品登入金鑰。
 
-原始碼與素材保留適用權利，不授予額外轉授權，未採MIT或其他開源授權。不對AI生成素材作未驗證的排他著作權保證。第三方套件依其原有授權；精確套件版本與來源由package-lock.json保留，安裝後可檢視各套件的LICENSE／package.json。
+原始碼/美術保留適用權利，不授予額外轉授權、不採本專案MIT或其他開源授權；第三方React/Dexie/Zod等依其原始授權，npm安裝內LICENSE/package.json及lock提供來源。若另行分發binary bundle，仍須核對第三方notice要求。這不是網站部署或授權排他保證。
 
-README精選截圖標示真實GitHub資料或Demo Fixture；後者不是遠端開發紀錄，也不是產品提供Demo Mode的聲明。
+新C2作品截圖為隔離Fixture、非GitHub真實活動；舊V1.0真實GitHub展示與Fixture均在README分別標示。測試沒有建立假遠端活動。

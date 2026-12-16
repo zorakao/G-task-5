@@ -1,6 +1,6 @@
 # 測試與品質驗證
 
-需Node.js24、npm11及可執行Playwright的本機環境。所有測試使用此checkout自己的依賴與新瀏覽器context；fixture不是GitHub真實開發活動。
+Node.js24、npm11；所有檢查用此checkout自己的依賴，Fixture與新Context不污染使用者資料。報告/Trace/截圖均寫ignored artifacts，不能加入Git。
 
 ```sh
 npm ci
@@ -10,23 +10,26 @@ npm run test
 npm run build
 npx playwright install chromium firefox webkit
 npm run test:e2e
+AQUARIUM_PRODUCTION_PREVIEW=1 npm run test:e2e
 python3 scripts/validate-public.py
 ```
 
-E2E設定自行啟動127.0.0.1:5184獨立dev server，該port須可用，不連到使用者5173環境。測試報告、截圖與trace均輸出ignored artifacts。這些輸出只作本機驗證，不自動加入版本庫。
+E2E自行啟動獨立5195dev或4195production preview（port須可用），不使用使用者5173。
 
-| 類型 | 覆蓋 |
+|類型|覆蓋|
 |---|---|
-| Unit／Integration | Labels、生命週期、XP及cap、UTC日期、重複同步、部分初始化恢復、API預算與URL邊界、冷卻共用。 |
-| E2E三引擎 | fixture匯入、50魚、外觀、圖鑑、鍵盤／320px、重整與資料逐欄一致、跨repo／tab、冷卻不額外請求。 |
-| 正式建置 | Vite產物、靜態資源及本機preview smoke須另行記錄；dev E2E不等於已部署驗證。 |
+|57核心/整合|Labels/成長/XP/UTC/cap/去重、初始化部分失敗、API預算與URL、取消、控制與Dialog、C2比例。|
+|每引擎26E2E|匯入/50魚、外觀/圖鑑/手機/八表/跨repo/tab、冷卻/真正錯誤、取消、nativeFullscreen與unsupported/denied MOCK、idle/focus/觸控、Backdrop、C2 decode與sameCanvas。|
+|Production|同套件在正式build執行；fixture不是新真實GitHub活動，不是部署。|
 
-既有來源版本45核心／36E2E通過是歷史證據；獨立公開版本需重新執行上述檢查，未執行不可列PASS。自動化不替代人工驗收，WebKit不等於原生Safari完整矩陣。完整手機、螢幕閱讀器及長期激勵效果仍有限或未驗證。
+正式來源工程驗證213不同案例有PASS覆蓋，初始工具失敗已保留並重驗；C2新600.6秒FPS59.80–60.00，Final Manual UAT30/30為使用者回報。本次公開匯出獨立安裝/測試結果完成後記錄於下方，不能直接沿用來源結果。
 
-可選公開工具位於scripts：check-contrast與check-lighting使用fixture；live-smoke會匿名讀取公開參考專案；measure-performance產生本機量測。先啟動dev／preview，工具輸出一律artifacts；量測不構成所有裝置效能保證。
+歷史V1.0公開候選在OS隔離下Firefox曾sandbox初始化衝突（Environment BLOCKED），未修掉/停用其sandbox；此歷史不改判。WebKit不等於實際Safari；GPU、新C2實體手機、實際Safari仍NOT TESTED。React Warning未修復，不以未重現當作修復。輔助科技完整矩陣與長期開發激勵仍有限/未驗。
 
-## 本次獨立公開候選結果
+## 本次公開衍生版獨立驗證
 
-全新npm ci、TypeScript、ESLint、45核心／整合、Production Build通過；Chromium／WebKit共24項E2E通過。Firefox12項runner結果為失敗，空白頁重現顯示OS外層隔離與Firefox自身sandbox初始化衝突，故工程判定為環境BLOCKED，不將其列PASS，也未停用sandbox。正式建置的本機fixture smoke涵蓋四路由、素材、圖鑑、模式、外觀、320px及重開保存；不代表HTTPS部署或本輪真GitHub API驗證。
+本次OS隔離（拒絕讀取原來源/原node_modules/工作記錄3/3）獨立npm ci、TypeScript、ESLint、57核心/整合與Build PASS；Chromium/WebKit Development52及Production Preview52 PASS，共161個本次測試案例。公開Build與核准正式來源產物逐位元一致。
 
-公開檔案59項白名單與引用檢查通過，AGENTS27行；原產品與必要建置輸入27檔位元組相同，正式產物亦與來源目前本機產物相同。發布前需解決Firefox獨立驗證並完成使用者核准。
+Firefox本次隔離空白頁仍Target crashed，判Environment BLOCKED，沒有執行產品套件或標PASS；目前高階錯誤不足以證明與歷史sandbox_init完全同根因，原因NOT VERIFIED。保留既有Firefox隔離限制，不停用其sandbox來取得PASS。來源版本的非此隔離環境Firefox結果不代替本次公開版PASS。
+
+白名單78檔、B公開精簡、引用/隱私與secret scan檢查通過；未公開完整測試報告/影片。三張新C2截圖與核准輸入hash相同、標示Fixture。公開文件與測試輸出路徑改寫不改runtime/遊戲規則/斷言。

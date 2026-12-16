@@ -1,27 +1,22 @@
-# Code Aquarium — Public Contributor Guide
+# Code Aquarium — Contributor Guide
 
-## Goal
-Maintain the local-first, read-only public GitHub aquarium.
-Preserve existing game rules, data consistency and visual behavior.
-
-## Commands
-- Node.js24 and npm11; install exact dependencies with npm ci.
-- npm run dev; npm run build; npm run preview.
-- npm run typecheck; npm run lint; npm run test; npm run test:e2e.
-- python3 scripts/validate-public.py checks the public file boundary.
-
-## Safety
-- Never print, log or write tokens, API keys or passwords.
-- Keep secrets in .env or the system keychain; .env must be ignored.
-- Other tools' settings or login data are read-only and are not used here.
-- Runtime network is anonymous HTTPS GET api.github.com only.
-- Do not interpolate external input into shell commands.
-- Do not change permissions, publish or deploy without explicit authorization.
-- Keep generated output under ignored artifacts; never add raw user profiles.
-
-## Verification
-- Read README and docs before making a change.
-- Run the checks relevant to the change; do not fabricate results.
-- Fixture tests use isolated browser contexts, never the user's browser data.
-- Distinguish automated, manual, blocked and untested results.
-- No new dependencies, game rules or database schema without approval.
+- Product: local-first read-only public GitHub aquarium, version1.1.0.
+- Read README.md, docs/ARCHITECTURE.md, docs/FEATURES.md and docs/TESTING.md.
+- npm ci; npm run typecheck; npm run lint; npm run test; npm run build.
+- npm run test:e2e starts its own isolated server; reports go to ignored artifacts.
+- Use Node.js24 and locked npm dependencies. Do not add services without approval.
+- Runtime network is anonymous HTTPS GET api.github.com only, with credentials omitted.
+- Validate URLs and external schemas; render titles as text, never unsafe HTML/eval.
+- Never read other tools' credentials or write secrets into files/logs/IndexedDB.
+- Keep API budget,60-second cooldown, XP deduplication and atomic game writes intact.
+- Preserve native fullscreen, the same Scene/Canvas,960×600 backing and fish coordinates.
+- C2 background+C+Moonlight is approved; keep fish/decor assets and850ms lighting.
+- Support reduced motion, keyboard focus, touch and responsive layouts.
+- Separate mock/native browser tests and actual device UAT; never promote untested to PASS.
+- Tests must use fresh contexts/Fixture, not the user's browser data.
+- Keep generated artifacts, credentials and unlisted files out of Git.
+- public-files.json is the finite reviewed inventory; update hashes after approved edits.
+- python3 scripts/validate-public.py checks inventory, references and public history.
+- No deployment, paid services, force push, history rewrite or visibility changes by default.
+- Project source/assets retain applicable rights; third-party dependencies keep their licenses.
+- React warning remains unresolved; GPU/new-background physical phone/Safari are not verified.

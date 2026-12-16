@@ -1,19 +1,11 @@
-# 安全與隱私說明
+# 安全性與隱私
 
-本產品為匿名唯讀GitHub儀表板，無後端、登入、廣告或分析服務。完整資料與權限見[README](../README.md)。
+產品只匿名HTTPS GET api.github.com，不存Token、Email、Issue body或完整回應，不讀其他工具登入；外部連結HTTPS github.com。輸入白名單、Zod、React文字渲染、大小/時間限制、共用API額度與去重交易保護資料。
 
-| 檢查面向 | 設計及驗證方式 |
-|---|---|
-| 機密 | 執行期不需要secret；發布前掃描候選檔案及新Git歷史，不提交env／私鑰／登入設定。 |
-| Gitignore | 排除env、憑證、本機認證、依賴、build與測試產物；範本只能含占位值。 |
-| 畫面及文件 | 展示使用公開來源或標示fixture，避免私人帳號、Email、內部網址與本機路徑。 |
-| 其他工具 | 不讀寫其他工具登入或設定，不保存Token，IndexedDB僅限產品自身資料。 |
-| 網路 | 固定api.github.com/repos匿名GET，credentials omit、redirect error、timeout、大小及額度限制。 |
-| 輸入與shell | URL限定HTTPS github.com與owner/repo格式；產品無shell，開發命令不得拼接外部輸入。 |
-| 權限 | 無自動執行AI Agent功能，不預設使用任何跳過確認參數。 |
+V1.1.0發布前重新檢查Git歷史、工作檔、正式build、依賴及公開邊界；Gitleaks未偵測到機密、鎖定依賴advisory當時0已知漏洞。公開衍生版本仍需獨立重新掃描，未將原產品結果當作公開匯出PASS。偵測工具不是不存在所有漏洞的保證，不應保存或提交憑證。
 
-GitHub回應經Zod正規化，剝除Issue body與作者Email等多餘欄位。來源文字以React文字節點呈現，連結僅HTTPS GitHub，開新頁帶noopener／noreferrer。
+.gitignore排除.env、npm/netrc/SSH/AWS本機設定、私鑰/憑證、build/cache及artifacts；只有public-files.json列明文件可被追蹤。套件安裝透過npm，Playwright下載屬開發工具，不是runtime追蹤。
 
-限制：掃描器、靜態檢查與自動化都有覆蓋邊界，不是絕對安全保證。npm套件安裝會執行依賴工具，必須遵循lockfile並審閱變更；CSP目前仍含本機開發連線例外，正式部署headers／iframe保護／HTTPS路由需另行驗證。沒有備份功能，清除瀏覽器資料可能失去進度。
+Known Issues：React開發模式Warning仍Unresolved；未確認重大資安/資料完整性或核心功能阻擋，但根因未明，不能宣稱無害。GPU、新C2實機手機、實際Safari仍未驗證。WebKit不是Safari實機。
 
-若發現有效憑證，先停止發布並回報位置／類型，不輸出完整值；撤銷／輪換、歷史清理與任何遠端操作均需明確授權。
+正式網站未部署：目前CSP保留dev loopback WebSocket與inline style，部署前需重新核對HTTP headers、frame protection及第三方binary授權notice；此Repository release不授權部署。原始碼依賴安裝保留各套件LICENSE；本專案不新增MIT授權。

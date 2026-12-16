@@ -1,14 +1,10 @@
-# 功能與使用邊界
+# 功能與範圍
 
-- 總覽：新增可匿名讀取的公開GitHub repo，各自獨立水族箱；重複新增導向既有專案。
-- 工作區：已保存Issue、Commit、PR及一個具名CI Workflow，Developer／Hybrid／Aquarium可切換。
-- 魚群：六種正式成魚、六種獨立幼魚與魚卵；Labels按既有優先順序首次固定分類，任務狀態決定生命階段。
-- 成長：完成Issue50XP、Merged PR30、合格Commit5；每日UTC每repo最多10 Commit，近30日初匯cap1000，零額／部分亦記帳去重。
-- 裝飾：已保存唯一Merged PR在1／3／5／10／20時解鎖岩石、珊瑚、寶箱、沉船、遺跡，不代表GitHub全歷史。
-- 圖鑑：同頁Modal列出中英魚名、成幼差異、Labels、生命週期及現有規則，支援手機與鍵盤。
-- 外觀：Light／Dark與Daylight／Moonlight獨立，首次Dark／Moonlight／Hybrid，偏好有效時優先。
-- 同步：10／15／30分鐘或僅手動，當前可見專案輪詢；60秒共用冷卻，按鈕倒數與正常等待文字，真正錯誤另提示。
-- 本機保存：IndexedDB快照／帳本／魚群／偏好，跨分頁共用狀態；本機移除與清除需確認，不修改GitHub。
-- 操作輔助：魚群文字清單、頁內選單、焦點與鍵盤、Reduced Motion及手動暫停。
+- 公開GitHub匯入與有界同步：Issue、Commit、PR、單一具名CI；額度/60秒共用冷卻與錯誤時保留資料。
+- 六種精緻魚、魚卵/幼魚/成魚、Issue Labels首次固定分類、XP去重/UTC上限、已觀測合併PR解鎖裝飾。
+- Hybrid/Developer/Aquarium；Dark/Light與Daylight/Moonlight獨立持久化，850ms過渡及Reduced Motion。
+- 原生全螢幕：桌面移入淡入、3秒idle隱藏、hover/focus固定、觸控常駐；ESC或退出按鈕還原。沉浸時隱藏狀態/XP、保持16:10及同Canvas。
+- 魚詳情與圖鑑：鍵盤/觸控可用，詳情Backdrop關閉不穿透；圖鑑集中說明原有規則。
+- 正式C2背景與C+柔和月光，保留魚/裝飾原圖與既有生態、同步、資料契約。
 
-限制：無私人repo登入、雲端備份、跨裝置或跨origin遷移、Demo Mode、收藏稀有度、主題商店、完整晝夜或天氣同步。API資料有界且可能過時，CI不是安全評分。更多權限與安裝說明見[README](../README.md)。
+不包含私人repo登入、Demo Mode、自動晝夜、多主題商店、雲端進度或網站部署。Fixture只屬測試資料。React Warning仍Known Issue，未確認根因；新實機背景與GPU未測。

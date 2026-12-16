@@ -1,6 +1,108 @@
 {
-  "version": 1,
+  "version": "1.1.0",
   "files": [
+    {
+      "path": ".gitignore",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "afeb8855c3dfa795bc765a35cff7a1e3f13bf7694d45ad5c4691dbd1f8a2e587"
+    },
+    {
+      "path": "AGENTS.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "6fb6dc20a806fc05b496a1ad031d6dcbd7df861afd75ade121f3eacdfaf89c7c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "daedc46e47ccb3d479d5c936568ea8734d427ea0a4ec4f678027f974d8207a71"
+    },
+    {
+      "path": "README.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "8a603a133f370169f0d084d2b86f34393721b817f4569e8f97bfc1b78eb35abf"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "7ea940fb77fe572630f5d87d834a11fee243eb4c87a41b064f04997904adf3ce"
+    },
+    {
+      "path": "docs/ASSET_SOURCES.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "4a2bf942d570945c4890bca3d1f9d34a1169dfc9692d9f2b8c4c3422e055b1e5"
+    },
+    {
+      "path": "docs/FEATURES.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "121fc7736809b0838a1cf9f43202a79f5a91c42e46ef1f31aa84968f0899bbd5"
+    },
+    {
+      "path": "docs/SECURITY_REVIEW.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "f318587695bf7970c3d933c5f66f63be00585cd6bdf29bcc9c72d7c9adedded1"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "1b22224dad75485d4f149501c95b6b863eba39844d2bbd805fe27dfcf9841e30"
+    },
+    {
+      "path": "docs/images/aquarium-fixture.png",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "bee4ff7e3c845ee8a7135ef0c624414ca5766fc2172f1fb3b9e5d9786c093d67"
+    },
+    {
+      "path": "docs/images/cooldown-mobile.png",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "67f1c1ed029cb8589bf2eda0a8ddbe00fe095db4bf85e33a742fbaad0de7d458"
+    },
+    {
+      "path": "docs/images/cooldown.png",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "ff3508398b693998fcf4ff188fdf45485b792bca682408b5c08f550ae1d7ad81"
+    },
+    {
+      "path": "docs/images/fish-guide.png",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "37d33c8add74d0cbe479ab10adbe792651aadbdb6e426d86d663a4fd0d63c6ea"
+    },
+    {
+      "path": "docs/images/v110-c2-daylight.png",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "31b91352ef4bfcf5f503e50125ab4b4ef0c3aff652545f7f5f215d38dab251d7"
+    },
+    {
+      "path": "docs/images/v110-c2-moonlight.png",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "3602784b9ba1be58fa059f68808cd87a4cb76596bedd5107d7ea9fcaa254e061"
+    },
+    {
+      "path": "docs/images/v110-c2-workspace.png",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "ad97dfb31e2641044403200a1a06e53a9d6bde77a80b044f01d9caa39ecbc1c0"
+    },
+    {
+      "path": "docs/images/workspace.png",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "a6e7c654048c98535ec555af41b4953f856e3b322c1dded1a6269f245cb46337"
+    },
     {
       "path": "eslint.config.js",
       "class": "A",
@@ -17,241 +119,31 @@
       "path": "package-lock.json",
       "class": "A",
       "reviewedDerivative": false,
-      "sha256": "8908844ac89e0c1d31a341d1d1ba3a6b5c3f657e0b4d484fda3ff3399bc118c7"
+      "sha256": "cd791f35c9757a6fad4cd4fd2b6aa2b028fde486f74a17877707258fe5650269"
     },
     {
       "path": "package.json",
       "class": "A",
       "reviewedDerivative": false,
-      "sha256": "62d1f8f4a44cba6855e93f89d4fff3d55eda672d349695124a622c85581b4671"
+      "sha256": "b944f08ff40f44ff0b49a734bc79fcde4f27cd219200fb76ef9de79430940949"
+    },
+    {
+      "path": "playwright.config.ts",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "e87d107eb126c51b4976ab5d64cadf6b75c39db3c8a2a86dffeb78b1db0faf89"
+    },
+    {
+      "path": "public-files.json",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "self-index-not-self-hashed"
     },
     {
       "path": "public/favicon.svg",
       "class": "A",
       "reviewedDerivative": false,
       "sha256": "538db6386e4cf77c658680a92b828ab92057d62bfb65ba87805426222bde40ff"
-    },
-    {
-      "path": "src/app/App.tsx",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "b3ba4a166e717c17966b6286148a62526b0d0d43b42286cb3a46b9fdec9a056d"
-    },
-    {
-      "path": "src/app/FishGuide.tsx",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "a0aa68e539393726685184e2480d85b77ee5b0976e40ea55d168e1567f35440e"
-    },
-    {
-      "path": "src/app/Select.tsx",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "24a5b53711183f660a3a20e36d034a76d6c0688cce166fc168b3a2b7a9a26c23"
-    },
-    {
-      "path": "src/app/SyncButton.tsx",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "c0cd40c43ebc70ab9117921810d3e1240b4b4d5f5c58efed5111dfcb76ac2345"
-    },
-    {
-      "path": "src/app/style.css",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "1803a6a2c50600926f8a4bcb787c7b8f1eb10ac343e43bc9fab8c8d0fc0be194"
-    },
-    {
-      "path": "src/aquarium/Scene.tsx",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "b584c6b32bb0d64aaeba40f912ba3b5602e8ff177873022b1bb3c965ec0a6e96"
-    },
-    {
-      "path": "src/aquarium/sprites.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "843e8a1fa87087f299a421389bbb329a3359f5540e366c3858ca1c27278f8587"
-    },
-    {
-      "path": "src/assets/background.jpg",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "b24fa610d642a58abc81c65cfa6351c47c341d041c6dd8f03c69421ce6d55be0"
-    },
-    {
-      "path": "src/assets/environment-atlas.png",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "c25800c365bc75b905676f7f5b60c2412f78c6b820c8e018566247d3583c9efb"
-    },
-    {
-      "path": "src/assets/fish-atlas.png",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "048f0aea29462f1da03556febb39a21c91fe3a84eab6810b2612cbd6b1a065cd"
-    },
-    {
-      "path": "src/assets/manifest.json",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "5c00eb5933c30342c1927949278701dfc44e9251b11203e31d1a7f3127ac9b45"
-    },
-    {
-      "path": "src/db/database.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "a3f7443b2cdca14b73a8ad1eb85ed8124ba404762a88574c96ab824c08a6f95d"
-    },
-    {
-      "path": "src/domain/gameConfig.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "fee07b9370b5481ac80d73d4528babfa991e7f204e2376dd105b689146c58fbf"
-    },
-    {
-      "path": "src/domain/rules.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "0dbc4207454e86d24cecdee52380ce03ddc15084faa95b95a83e8230db2fa304"
-    },
-    {
-      "path": "src/domain/types.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "12b6201460292c083aa85af6db91a2c55fb4f024bead4a329da1254550c0a503"
-    },
-    {
-      "path": "src/github/client.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "071625229486f2bdb5bedaf8949bf59ca1545dd17f6c49e775773823320a23bf"
-    },
-    {
-      "path": "src/github/schema.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "53e49a2def3315ccb781ce0d53aae633bbd6bb9ec41a5316a3f71667f744648a"
-    },
-    {
-      "path": "src/main.tsx",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "2a404c3d0a1e6c0ac103e41eb9dbd120f749c4dc8d0c603f71b1d152e77d733d"
-    },
-    {
-      "path": "src/sync/cooldown.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "266fb3f17758fcbda8463a9b27f00e937272d8a755a9f9b5c7b03eff7f9e6277"
-    },
-    {
-      "path": "src/sync/engine.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "0355b1b9786149bf75bef6434327fe3b33416e0d2cf197a9ea3b58817b306425"
-    },
-    {
-      "path": "tests/cooldown.test.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "20def604d7a45242c610c0134e22e89b012cae5943e0d41f9259e8c025cb63e8"
-    },
-    {
-      "path": "tests/db-client.test.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "4d84d034160829b1b65481bb330f1e862927aafb2957fb375e56cb12bf67ce9e"
-    },
-    {
-      "path": "tests/fixtures.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "d5d60f50798bf778ecf5dd1c38fcaa2bded4b4dab351d09880ea171b9d08f20c"
-    },
-    {
-      "path": "tests/rules.test.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "51f47acd8b6b6e2ff7a03a5dc32d2f35d1555b55d43d4e93e83ce366921b2190"
-    },
-    {
-      "path": "tests/select.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "d03ebc7edcf530c26def0a30d2ccd4fbb545191159fca406c82bebc154f7846e"
-    },
-    {
-      "path": "tests/sync.test.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "d3a256db78f111e0a56174b7ec6602bc4ceb7a78c7f13043667402226e097699"
-    },
-    {
-      "path": "tsconfig.json",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "542cee10585edadc34182cd9d0d02603cac967162ae2283bfe3bf0db59a7355a"
-    },
-    {
-      "path": "vite.config.ts",
-      "class": "A",
-      "reviewedDerivative": false,
-      "sha256": "c3ce73ae190a7afa32d6d8b3dbfd26468524981a90130cb39916cc91a9d3e408"
-    },
-    {
-      "path": ".gitignore",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "afeb8855c3dfa795bc765a35cff7a1e3f13bf7694d45ad5c4691dbd1f8a2e587"
-    },
-    {
-      "path": "AGENTS.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "aeaa2dc3e87352ba9443b1bc40dd987670268f77a71ddff73ed68164272618ce"
-    },
-    {
-      "path": "README.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "5ccddd8b94e234ba0c6f68c6a26b48fe7f3e0ce3fa31b34d374ec1090b340c94"
-    },
-    {
-      "path": "docs/ARCHITECTURE.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "c2f1bc986eda7ca99e7a1fddd61c26684d413ebf28e02aca8e1b7a8200150f4f"
-    },
-    {
-      "path": "docs/ASSET_SOURCES.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "1919d2304ca2c3c375d323ece9f537c61365e9c27b3a01dfa23b5d9b6cf9acb8"
-    },
-    {
-      "path": "docs/FEATURES.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "18da67b16ef9eb60637c998e305775a2a6f6fde6a46b75c9eae5dad62e30be94"
-    },
-    {
-      "path": "docs/SECURITY_REVIEW.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "9a2ad94e59a1e01d5c1dd28a2a028b8b5dcd197f143ac108fdc1dcadd993c695"
-    },
-    {
-      "path": "docs/TESTING.md",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "17f87600b02464e388392bd53a8c66ec6fa39605eaa403bc4718a0c0f9adc0e5"
-    },
-    {
-      "path": "playwright.config.ts",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "f4eff41d53bdc835fc7013ae1c0a28ad277c97ffef39b09dfb26176030b5619f"
     },
     {
       "path": "scripts/check-contrast.mjs",
@@ -293,19 +185,223 @@
       "path": "scripts/validate-public.py",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "fff9f561d08424545df22a6983151fbf054c0fe9f23c6d430f9f2dc9b223e44b"
+      "sha256": "c4afc37e241e55c3ec24c0989ff5723a00267a90b50fcd5e1763639129b7f3fd"
+    },
+    {
+      "path": "src/app/App.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "d4aa00631957f48b6c9e7365df192368376119ea6697058a12250316648b4336"
+    },
+    {
+      "path": "src/app/AquariumViewport.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "214ea6036c69c97bb295c24920941e8d09d7c748cf10eaa48f43eab80e42d357"
+    },
+    {
+      "path": "src/app/FishGuide.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "a0aa68e539393726685184e2480d85b77ee5b0976e40ea55d168e1567f35440e"
+    },
+    {
+      "path": "src/app/Select.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "24a5b53711183f660a3a20e36d034a76d6c0688cce166fc168b3a2b7a9a26c23"
+    },
+    {
+      "path": "src/app/SyncButton.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "c0cd40c43ebc70ab9117921810d3e1240b4b4d5f5c58efed5111dfcb76ac2345"
+    },
+    {
+      "path": "src/app/dialogDismiss.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "fc14249884c043e03508033ef47aefc0d410d447a9ad2f60e34d5faaa6fd69c2"
+    },
+    {
+      "path": "src/app/fullscreenControls.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "d148673ab4a403bfe95ac171fc880e207c4a0cabf8595f04f7fdfe870bee18ea"
+    },
+    {
+      "path": "src/app/style.css",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "a36eb46a8f1a793441d60c841c69284fb7e6140b8049610cd32ee07b99fe3051"
+    },
+    {
+      "path": "src/aquarium/Scene.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "db051795edbc682c76f40ef46cfaba07a1104c4e26e9343b50a164c8cdf71148"
+    },
+    {
+      "path": "src/aquarium/background.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "38e1b13d8218df9eb4ac1a162be59751dbec4ccdf318ba4c388a9a36f956df21"
+    },
+    {
+      "path": "src/aquarium/moonlight.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "f91fa2136320b0cab88ae435aaa8f48294ca823c7b85636d38ba1da3a14d6671"
+    },
+    {
+      "path": "src/aquarium/sprites.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "843e8a1fa87087f299a421389bbb329a3359f5540e366c3858ca1c27278f8587"
+    },
+    {
+      "path": "src/assets/background.png",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "545397cd56dd97132e2f41c34edfb48703bd20ef0bb1b4ba3ef7b01dab55ce8b"
+    },
+    {
+      "path": "src/assets/environment-atlas.png",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "c25800c365bc75b905676f7f5b60c2412f78c6b820c8e018566247d3583c9efb"
+    },
+    {
+      "path": "src/assets/fish-atlas.png",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "048f0aea29462f1da03556febb39a21c91fe3a84eab6810b2612cbd6b1a065cd"
+    },
+    {
+      "path": "src/assets/manifest.json",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "bd0ad46ccb5abb3bd45489bca38711431f00a1d18f39abe16e225e839c1fdb80"
+    },
+    {
+      "path": "src/db/database.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "a3f7443b2cdca14b73a8ad1eb85ed8124ba404762a88574c96ab824c08a6f95d"
+    },
+    {
+      "path": "src/domain/gameConfig.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "fee07b9370b5481ac80d73d4528babfa991e7f204e2376dd105b689146c58fbf"
+    },
+    {
+      "path": "src/domain/rules.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "0dbc4207454e86d24cecdee52380ce03ddc15084faa95b95a83e8230db2fa304"
+    },
+    {
+      "path": "src/domain/types.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "12b6201460292c083aa85af6db91a2c55fb4f024bead4a329da1254550c0a503"
+    },
+    {
+      "path": "src/github/client.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "264126d65f1f21f7f8b9ae2d083e4e5e696da92d51ff6d639b4b0866ea934936"
+    },
+    {
+      "path": "src/github/schema.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "53e49a2def3315ccb781ce0d53aae633bbd6bb9ec41a5316a3f71667f744648a"
+    },
+    {
+      "path": "src/main.tsx",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "2a404c3d0a1e6c0ac103e41eb9dbd120f749c4dc8d0c603f71b1d152e77d733d"
+    },
+    {
+      "path": "src/sync/cancellation.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "cdc93fcb55078817bb573c279699c1b8866155a9c96dae8528bd4edb1e816e03"
+    },
+    {
+      "path": "src/sync/cooldown.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "266fb3f17758fcbda8463a9b27f00e937272d8a755a9f9b5c7b03eff7f9e6277"
+    },
+    {
+      "path": "src/sync/engine.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "af5efe689af796990280fd970defd869586a3cd2d4f8ab5e8e9860f2ceeb8e17"
+    },
+    {
+      "path": "tests/background.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "0567328055e2d8ae516e4ca6f8a6ee3fa7d142640a2758c1ec7f83d4e716d5a4"
+    },
+    {
+      "path": "tests/cancellation.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "85a795b18f9ce07ec439de0c05a101173095059e473d853c7d8c68ff471a188d"
+    },
+    {
+      "path": "tests/cooldown.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "20def604d7a45242c610c0134e22e89b012cae5943e0d41f9259e8c025cb63e8"
+    },
+    {
+      "path": "tests/db-client.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "a7e424db0daa488722c66d2e2419ef3235ddf13f7c4991fe748a2cb8c959ac99"
+    },
+    {
+      "path": "tests/dialog-dismiss.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "77bf0dd8baccf4a3056f2a736f147273e348690f1a67126cef9ce69146c40202"
     },
     {
       "path": "tests/e2e/cooldown.spec.ts",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "eebaaad11376136728653229b62400f4321bbbfc5eef79673839d31fdd271835"
+      "sha256": "8bdad585b9bb933c1ddfd60142d5eb8e8be7192ea576c9460b9b65dacc8bedd4"
+    },
+    {
+      "path": "tests/e2e/final-v11.spec.ts",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "9df50ca7006e392ff92faaef02dbe3f61bb42e455e7904b9072a96e389e7eb33"
     },
     {
       "path": "tests/e2e/fish-guide.spec.ts",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "10b6087dfce956f80d82b487740b5810a0da14df91d1191fe3a501ec92e9ce7a"
+      "sha256": "b2e2d0067e8e4eb93347d5281f5beadda670f5448869ac8cc1c7cdaab23b50cb"
+    },
+    {
+      "path": "tests/e2e/fullscreen.spec.ts",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "cac86f1e75ff54c4c90361e8ae5f3c37cf0285840fd9342c599b379ae3104ce2"
+    },
+    {
+      "path": "tests/e2e/post-uat.spec.ts",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "f28ec3e0c3fc7152ff8d6d06ababbc1d0ab17b188f0fa565037a00b4261e0d69"
     },
     {
       "path": "tests/e2e/product.spec.ts",
@@ -314,46 +410,129 @@
       "sha256": "06f9a477ef8fa145f9f4be230cb3073c8c77d1ba86973d5687224c5250fb391a"
     },
     {
+      "path": "tests/e2e/round2.spec.ts",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "ed57eb7684f3f23d029aa8c1a4a80a9bef45f0cee565c8f7c7033fa0b72c899e"
+    },
+    {
+      "path": "tests/e2e/visual-freeze.spec.ts",
+      "class": "B",
+      "reviewedDerivative": true,
+      "sha256": "4c269f813e2e8527da54b9473be8cba6e69c12d0b7be8b3b402fc73fe8bb6df2"
+    },
+    {
+      "path": "tests/fixtures.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "d5d60f50798bf778ecf5dd1c38fcaa2bded4b4dab351d09880ea171b9d08f20c"
+    },
+    {
+      "path": "tests/fullscreen.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "68adb98301e6b445a9dd6d66cc8f833ca5135fbb2532a3e2e102a2d03acec1ab"
+    },
+    {
       "path": "tests/output-setup.ts",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "315a84b30375a7576a28a874124d4c090abfe57967515513a3b4bd734471d87f"
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "0747baaf8fa6340bd3e0c169cc325efd673e4690e8141d9c2c4018a299b8720b"
     },
     {
-      "path": "docs/images/workspace.png",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "a6e7c654048c98535ec555af41b4953f856e3b322c1dded1a6269f245cb46337"
+      "path": "tests/rules.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "51f47acd8b6b6e2ff7a03a5dc32d2f35d1555b55d43d4e93e83ce366921b2190"
     },
     {
-      "path": "docs/images/fish-guide.png",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "37d33c8add74d0cbe479ab10adbe792651aadbdb6e426d86d663a4fd0d63c6ea"
+      "path": "tests/select.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "d03ebc7edcf530c26def0a30d2ccd4fbb545191159fca406c82bebc154f7846e"
     },
     {
-      "path": "docs/images/aquarium-fixture.png",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "bee4ff7e3c845ee8a7135ef0c624414ca5766fc2172f1fb3b9e5d9786c093d67"
+      "path": "tests/sync.test.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "50c382533590b7ae005191d59735bb6fe006ab76d5b00bbcb63f3a3a6247f62c"
     },
     {
-      "path": "docs/images/cooldown.png",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "ff3508398b693998fcf4ff188fdf45485b792bca682408b5c08f550ae1d7ad81"
+      "path": "tsconfig.json",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "542cee10585edadc34182cd9d0d02603cac967162ae2283bfe3bf0db59a7355a"
     },
     {
-      "path": "docs/images/cooldown-mobile.png",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": "67f1c1ed029cb8589bf2eda0a8ddbe00fe095db4bf85e33a742fbaad0de7d458"
-    },
-    {
-      "path": "public-files.json",
-      "class": "B",
-      "reviewedDerivative": true,
-      "sha256": null
+      "path": "vite.config.ts",
+      "class": "A",
+      "reviewedDerivative": false,
+      "sha256": "c3ce73ae190a7afa32d6d8b3dbfd26468524981a90130cb39916cc91a9d3e408"
     }
-  ]
+  ],
+  "historicalPublicBaseline": {
+    "commit": "34e1c272854080c0cd2701550f101125e00e181d",
+    "files": {
+      ".gitignore": "afeb8855c3dfa795bc765a35cff7a1e3f13bf7694d45ad5c4691dbd1f8a2e587",
+      "AGENTS.md": "aeaa2dc3e87352ba9443b1bc40dd987670268f77a71ddff73ed68164272618ce",
+      "README.md": "5ccddd8b94e234ba0c6f68c6a26b48fe7f3e0ce3fa31b34d374ec1090b340c94",
+      "docs/ARCHITECTURE.md": "c2f1bc986eda7ca99e7a1fddd61c26684d413ebf28e02aca8e1b7a8200150f4f",
+      "docs/ASSET_SOURCES.md": "1919d2304ca2c3c375d323ece9f537c61365e9c27b3a01dfa23b5d9b6cf9acb8",
+      "docs/FEATURES.md": "18da67b16ef9eb60637c998e305775a2a6f6fde6a46b75c9eae5dad62e30be94",
+      "docs/SECURITY_REVIEW.md": "9a2ad94e59a1e01d5c1dd28a2a028b8b5dcd197f143ac108fdc1dcadd993c695",
+      "docs/TESTING.md": "17f87600b02464e388392bd53a8c66ec6fa39605eaa403bc4718a0c0f9adc0e5",
+      "docs/images/aquarium-fixture.png": "bee4ff7e3c845ee8a7135ef0c624414ca5766fc2172f1fb3b9e5d9786c093d67",
+      "docs/images/cooldown-mobile.png": "67f1c1ed029cb8589bf2eda0a8ddbe00fe095db4bf85e33a742fbaad0de7d458",
+      "docs/images/cooldown.png": "ff3508398b693998fcf4ff188fdf45485b792bca682408b5c08f550ae1d7ad81",
+      "docs/images/fish-guide.png": "37d33c8add74d0cbe479ab10adbe792651aadbdb6e426d86d663a4fd0d63c6ea",
+      "docs/images/workspace.png": "a6e7c654048c98535ec555af41b4953f856e3b322c1dded1a6269f245cb46337",
+      "eslint.config.js": "117213fa40123d168c5862c06a9bc0cc75910f381326e00f56be0588b8b640a8",
+      "index.html": "dc215a086026b9c3acf5272da0d26116112cc54ac3631711d1fabbf5dd0aec36",
+      "package-lock.json": "8908844ac89e0c1d31a341d1d1ba3a6b5c3f657e0b4d484fda3ff3399bc118c7",
+      "package.json": "62d1f8f4a44cba6855e93f89d4fff3d55eda672d349695124a622c85581b4671",
+      "playwright.config.ts": "f4eff41d53bdc835fc7013ae1c0a28ad277c97ffef39b09dfb26176030b5619f",
+      "public-files.json": "35019710a9c3f36b68a5eecaa54456d6ba3c919e65e6f450c93300aa78c4f49f",
+      "public/favicon.svg": "538db6386e4cf77c658680a92b828ab92057d62bfb65ba87805426222bde40ff",
+      "scripts/check-contrast.mjs": "387562a7f0f0dde7d5e066a01eb84da2fe0ff8533ea7a8c2a92e508f47e9a906",
+      "scripts/check-lighting.mjs": "2c85b1d15ed013a63e1e1cbebeb09b6025eb0f55fb277f2e71da404d82b16add",
+      "scripts/live-smoke.mjs": "93ecfaf6f2a7bb3be410d5aefaaac005b847f010c41beeeaee0ce03564c2d6b9",
+      "scripts/measure-performance.mjs": "4a5a040d3546d5eda915e5867ba1da70fa95f659bce497c9154d24471bde90d5",
+      "scripts/summarize-performance.py": "a8fb0beab086274ad9d4ad0eca7842da03ac9ce609e130915f72e5e211a1d7e4",
+      "scripts/uat-supplement.mjs": "de81a0aaf9431d894bdc425ec9a3f12b8eee1099304a4cbed5167b29bbbc6867",
+      "scripts/validate-public.py": "fff9f561d08424545df22a6983151fbf054c0fe9f23c6d430f9f2dc9b223e44b",
+      "src/app/App.tsx": "b3ba4a166e717c17966b6286148a62526b0d0d43b42286cb3a46b9fdec9a056d",
+      "src/app/FishGuide.tsx": "a0aa68e539393726685184e2480d85b77ee5b0976e40ea55d168e1567f35440e",
+      "src/app/Select.tsx": "24a5b53711183f660a3a20e36d034a76d6c0688cce166fc168b3a2b7a9a26c23",
+      "src/app/SyncButton.tsx": "c0cd40c43ebc70ab9117921810d3e1240b4b4d5f5c58efed5111dfcb76ac2345",
+      "src/app/style.css": "1803a6a2c50600926f8a4bcb787c7b8f1eb10ac343e43bc9fab8c8d0fc0be194",
+      "src/aquarium/Scene.tsx": "b584c6b32bb0d64aaeba40f912ba3b5602e8ff177873022b1bb3c965ec0a6e96",
+      "src/aquarium/sprites.ts": "843e8a1fa87087f299a421389bbb329a3359f5540e366c3858ca1c27278f8587",
+      "src/assets/background.jpg": "b24fa610d642a58abc81c65cfa6351c47c341d041c6dd8f03c69421ce6d55be0",
+      "src/assets/environment-atlas.png": "c25800c365bc75b905676f7f5b60c2412f78c6b820c8e018566247d3583c9efb",
+      "src/assets/fish-atlas.png": "048f0aea29462f1da03556febb39a21c91fe3a84eab6810b2612cbd6b1a065cd",
+      "src/assets/manifest.json": "5c00eb5933c30342c1927949278701dfc44e9251b11203e31d1a7f3127ac9b45",
+      "src/db/database.ts": "a3f7443b2cdca14b73a8ad1eb85ed8124ba404762a88574c96ab824c08a6f95d",
+      "src/domain/gameConfig.ts": "fee07b9370b5481ac80d73d4528babfa991e7f204e2376dd105b689146c58fbf",
+      "src/domain/rules.ts": "0dbc4207454e86d24cecdee52380ce03ddc15084faa95b95a83e8230db2fa304",
+      "src/domain/types.ts": "12b6201460292c083aa85af6db91a2c55fb4f024bead4a329da1254550c0a503",
+      "src/github/client.ts": "071625229486f2bdb5bedaf8949bf59ca1545dd17f6c49e775773823320a23bf",
+      "src/github/schema.ts": "53e49a2def3315ccb781ce0d53aae633bbd6bb9ec41a5316a3f71667f744648a",
+      "src/main.tsx": "2a404c3d0a1e6c0ac103e41eb9dbd120f749c4dc8d0c603f71b1d152e77d733d",
+      "src/sync/cooldown.ts": "266fb3f17758fcbda8463a9b27f00e937272d8a755a9f9b5c7b03eff7f9e6277",
+      "src/sync/engine.ts": "0355b1b9786149bf75bef6434327fe3b33416e0d2cf197a9ea3b58817b306425",
+      "tests/cooldown.test.ts": "20def604d7a45242c610c0134e22e89b012cae5943e0d41f9259e8c025cb63e8",
+      "tests/db-client.test.ts": "4d84d034160829b1b65481bb330f1e862927aafb2957fb375e56cb12bf67ce9e",
+      "tests/e2e/cooldown.spec.ts": "eebaaad11376136728653229b62400f4321bbbfc5eef79673839d31fdd271835",
+      "tests/e2e/fish-guide.spec.ts": "10b6087dfce956f80d82b487740b5810a0da14df91d1191fe3a501ec92e9ce7a",
+      "tests/e2e/product.spec.ts": "06f9a477ef8fa145f9f4be230cb3073c8c77d1ba86973d5687224c5250fb391a",
+      "tests/fixtures.ts": "d5d60f50798bf778ecf5dd1c38fcaa2bded4b4dab351d09880ea171b9d08f20c",
+      "tests/output-setup.ts": "315a84b30375a7576a28a874124d4c090abfe57967515513a3b4bd734471d87f",
+      "tests/rules.test.ts": "51f47acd8b6b6e2ff7a03a5dc32d2f35d1555b55d43d4e93e83ce366921b2190",
+      "tests/select.ts": "d03ebc7edcf530c26def0a30d2ccd4fbb545191159fca406c82bebc154f7846e",
+      "tests/sync.test.ts": "d3a256db78f111e0a56174b7ec6602bc4ceb7a78c7f13043667402226e097699",
+      "tsconfig.json": "542cee10585edadc34182cd9d0d02603cac967162ae2283bfe3bf0db59a7355a",
+      "vite.config.ts": "c3ce73ae190a7afa32d6d8b3dbfd26468524981a90130cb39916cc91a9d3e408"
+    }
+  },
+  "policy": "Unknown files denied; public history retained, no private history permitted."
 }

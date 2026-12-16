@@ -48,7 +48,11 @@ def validate(root=ROOT):
         for commit in commits:
             historical=subprocess.check_output(['git','ls-tree','-r','--name-only',commit],cwd=root,text=True).splitlines()
             for f in historical:
-                if f not in paths:errors.append('Historical non-public file: '+f);continue
+                if f not in paths:
+                    baseline=manifest.get('historicalPublicBaseline',{});approved=baseline.get('files',{}).get(f)
+                    data=subprocess.check_output(['git','show',commit+':'+f],cwd=root)
+                    if not approved or hashlib.sha256(data).hexdigest()!=approved:errors.append('Historical non-public file: '+f)
+                    continue
                 if f in ['scripts/validate-public.py','.gitignore']:continue
                 data=subprocess.check_output(['git','show',commit+':'+f],cwd=root)
                 try:text=data.decode('utf-8')

@@ -1,12 +1,12 @@
-# 🐠 Code Aquarium V1.0.0
+# 🐠 Code Aquarium V1.1.0 — Immersive Aquarium Update
 
 **Watch your code come to life.**
 
 將公開 GitHub 專案的開發活動，轉化成會成長的像素水族箱，讓寫程式的每一步都有看得見的回饋。
 
-![Code Aquarium Hybrid／Moonlight 系統畫面](docs/images/workspace.png)
+![V1.1.0 C2 Hybrid／Moonlight（Fixture）](docs/images/v110-c2-workspace.png)
 
-> 真實 GitHub API 資料：公開參考專案 vitejs/vite 的本機正式建置截圖，資料為當時快照。此版本以原始碼與本機執行交付，沒有已驗證的公開網站網址。
+> V1.1.0正式Renderer、C2背景與C+月光；本張為隔離Fixture，不是真實GitHub活動。原始碼與本機執行交付，沒有網站部署。
 
 ## 💡 解決什麼問題與目標使用者
 
@@ -25,6 +25,7 @@ Issue、Commit、PR 與 CI 分散在不同畫面，不容易直接感受進度�
 | 獨立外觀設定 | Light／Dark Dashboard、Daylight／Moonlight Aquarium，850ms 光照過渡與本機偏好保存。 |
 | 魚類圖鑑 | 六魚中英名稱、Labels、分類順序、固定分類及成長／獎勵規則集中於響應式 Modal。 |
 | 清楚的同步狀態 | 顯示最後成功時間、額度與 Partial／Gap／Stale／Blocked；失敗保留快取，冷卻以停用按鈕倒數呈現。 |
+| 沉浸式全螢幕 | 原生Fullscreen、16:10 contain、低干擾控制；滑鼠閒置3秒隱藏，Hover／鍵盤Focus固定，觸控常駐；魚詳情支援Backdrop關閉。 |
 | 多種操作方式 | 響應式版面、鍵盤選單及魚群文字清單，支援 Reduced Motion 與暫停動畫。 |
 
 每 repo 每 UTC 日最多 10 個 Commit 計獎，近30日初匯 XP cap 1000。部分及零額也記帳，重複同步不重複獎勵。Not Planned 封存，未知關閉不發獎；幼魚只表示任務標記，不表示 AI 正在執行。
@@ -33,11 +34,17 @@ Issue、Commit、PR 與 CI 分散在不同畫面，不容易直接感受進度�
 
 ### 系統畫面
 
-頁首是實際運作的 Hybrid／Moonlight 畫面，使用真實公開 GitHub 資料。
+頁首為V1.1.0實際運作畫面的Fixture。下圖保留V1.0真實GitHub API系統畫面：公開參考專案vitejs/vite當時快照，背景屬舊版本。
+
+![V1.0真實GitHub資料系統畫面（歷史）](docs/images/workspace.png)
 
 ### 工具畫面
 
-圖鑑：真實公開資料的背景。
+V1.0圖鑑歷史畫面，背景為真實公開GitHub快照。V1.1.0新C2素材的全螢幕畫面如下（Fixture）：
+
+![V1.1.0 C2日光全螢幕，Fixture](docs/images/v110-c2-daylight.png)
+
+![V1.1.0 C2月光全螢幕，Fixture](docs/images/v110-c2-moonlight.png)
 
 ![魚類圖鑑](docs/images/fish-guide.png)
 
@@ -95,7 +102,8 @@ npm run preview
 1. 新增公開 Repository URL，例如 https://github.com/vitejs/vite 。
 2. 等待匯入，查看各來源同步狀態與時間；Partial／Gap 代表有界視窗，非完整歷史。
 3. 在工作區切換三種模式，點魚或文字清單看 Issue，開啟魚類圖鑑理解規則。
-4. 在設定調整外觀、同步頻率與動畫；首次 Dark／Moonlight／Hybrid，保存的偏好優先。
+4. 滑鼠移入水族箱，點右上角進入全螢幕，ESC或退出控制返回；不支援/拒絕時提示，不提供模擬Fallback。
+5. 在設定調整外觀、同步頻率與動畫；首次 Dark／Moonlight／Hybrid，保存的偏好優先。
 
 預設10分鐘同步，可改15／30分鐘或僅手動；只更新目前可見專案。手動與自動共用60秒冷卻，按鈕顯示剩餘秒數；倒數結束不額外同步。初匯後約90秒有一次有界補同步，僅手動模式等待操作，關頁不更新。
 
@@ -133,6 +141,7 @@ ChatGPT 協助產品構想、需求分析、規劃與審查；Codex 協助技術
 | 產品載入 | 啟動時的本機網址及本身靜態資源，預設127.0.0.1:5173或4173。 |
 | GitHub 同步 | 匿名HTTPS GET https://api.github.com/repos/{owner}/{repo} 及 /issues、/commits、/pulls、/actions/runs；送出repo路徑、分支、時間游標、狀態／排序／事件與分頁筆數、JSON Accept header。credentials omit，不帶Token、不寫GitHub，拒絕redirect。 |
 | 主動點擊來源 | 新頁開啟 https://github.com/... ，該頁適用自身登入／隱私政策。 |
+| 開發模式熱更新 | Vite與同機dev server使用WebSocket HMR（loopback port）；正式build不啟動HMR。 |
 | 安裝／測試 | npm ci依lock連 https://registry.npmjs.org ；Playwright工具下載與測試瀏覽器屬開發階段，不是產品runtime。 |
 
 GitHub會收到正常連線的來源IP與瀏覽器資訊；產品沒有追蹤、分析、廣告、後端、代理、遠端字型或遊戲上傳。公開文件未使用遠端Badges。
@@ -148,12 +157,12 @@ API原始回應可能含更多公開資料，驗證後不保存Issue body、作�
 
 ## ✅ 測試與已知限制
 
-本機最新版曾完成45核心／整合、36三引擎E2E、TypeScript、ESLint與Build驗證；這是既有工程紀錄，不代表每次clone都重新測過。本次獨立候選重新安裝後，TypeScript／ESLint／Build與45核心測試通過，Chromium／WebKit共24項E2E通過；Firefox12項因OS隔離與瀏覽器sandbox衝突未通過，不列PASS，仍待合適的獨立環境驗證。原產品人工UAT為53/54通過，長期激勵效果延後驗證；後續冷卻UX仍待人工確認。
-
+V1.1.0正式工程驗證213個不同案例有通過覆蓋（57核心／78dev／78production），C2新背景50魚月光全螢幕600.6秒約59.80–60.00FPS；初始工具失敗與重驗均保留。Final Manual UAT30/30 PASS為使用者回報，不是自動化測試。本次公開衍生版的獨立安裝/測試結果另見[測試說明](docs/TESTING.md)，不把原產品結果當作每次clone都重驗。
 - 匿名GitHub額度受IP共用影響：本機保守60 GET／小時、每輪最多8 GET，遵守Retry-After、reset及冷卻。
 - 初始Issues／PR各最多100筆、近30日Commits最多100、Actions20筆；Issue API排除PR後可能少於100，不追完整歷史。
 - 裝飾以已觀測保存的唯一Merged PR為準；最多50可見生命，其他資料仍保留。CI僅代表一個具名Workflow，不代表全repo健康或安全評分。
-- Playwright WebKit不等於原生Safari完整驗收；實體手機基本操作已有使用者回報，完整裝置、原生瀏覽器及輔助科技矩陣仍有限。
+- React開發模式Warning仍Unresolved，根因未確認，不宣稱完全無害；目前未確認重大安全、資料完整性或核心功能阻擋問題，條件式接受。
+- GPU硬體使用率、新C2實體手機及實際Safari仍NOT TESTED；Playwright WebKit不是實際Safari。獨立OS隔離環境的Firefox限制另見測試說明。
 - Private或不存在的repo可能回404；不要求Token繞過限制。沒有帳號、私人repo整合、Demo Mode或完整晝夜系統。
 
 ## 📚 文件與權利
