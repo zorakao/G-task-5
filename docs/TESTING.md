@@ -33,3 +33,9 @@ E2E自行啟動獨立5195dev或4195production preview（port須可用），不�
 Firefox本次隔離空白頁仍Target crashed，判Environment BLOCKED，沒有執行產品套件或標PASS；目前高階錯誤不足以證明與歷史sandbox_init完全同根因，原因NOT VERIFIED。保留既有Firefox隔離限制，不停用其sandbox來取得PASS。來源版本的非此隔離環境Firefox結果不代替本次公開版PASS。
 
 白名單78檔、B公開精簡、引用/隱私與secret scan檢查通過；未公開完整測試報告/影片。三張新C2截圖與核准輸入hash相同、標示Fixture。公開文件與測試輸出路徑改寫不改runtime/遊戲規則/斷言。
+
+## GitHub Pages 部署驗證（2026-12-17）
+
+在獨立Public工作目錄執行clean install、TypeScript、ESLint、57項Unit／Integration、52項Development E2E及52項Production Preview E2E，均通過。Pages子路徑新增Chromium／WebKit 4項與Firefox 2項專項測試通過；原本受限的隔離OS Firefox完整E2E仍維持BLOCKED，不以本次2項改寫。
+
+正式HTTPS站點以全新隔離Browser Context驗證：匿名首頁與靜態資源、公開GitHub API匯入（5次200）、自動同步（另5次200）、三種顯示模式、Light／Dark、Daylight／Moonlight、圖鑑、原生全螢幕、390px響應式、IndexedDB重新載入及冷卻倒數。404／429錯誤提示以攔截回應模擬，與真實API測試分開。實體Safari、新背景實體手機與GPU量測仍NOT TESTED。

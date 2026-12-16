@@ -7,4 +7,4 @@
 - 魚詳情與圖鑑：鍵盤/觸控可用，詳情Backdrop關閉不穿透；圖鑑集中說明原有規則。
 - 正式C2背景與C+柔和月光，保留魚/裝飾原圖與既有生態、同步、資料契約。
 
-不包含私人repo登入、Demo Mode、自動晝夜、多主題商店、雲端進度或網站部署。Fixture只屬測試資料。React Warning仍Known Issue，未確認根因；新實機背景與GPU未測。
+不包含私人repo登入、Demo Mode、自動晝夜、多主題商店、雲端進度。Fixture只屬測試資料。React Warning仍Known Issue，未確認根因；新實機背景與GPU未測。

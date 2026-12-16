@@ -8,4 +8,4 @@ V1.1.0發布前重新檢查Git歷史、工作檔、正式build、依賴及公開
 
 Known Issues：React開發模式Warning仍Unresolved；未確認重大資安/資料完整性或核心功能阻擋，但根因未明，不能宣稱無害。GPU、新C2實機手機、實際Safari仍未驗證。WebKit不是Safari實機。
 
-正式網站未部署：目前CSP保留dev loopback WebSocket與inline style，部署前需重新核對HTTP headers、frame protection及第三方binary授權notice；此Repository release不授權部署。原始碼依賴安裝保留各套件LICENSE；本專案不新增MIT授權。
+正式網站採GitHub Pages：正式HTML的meta CSP只允許本站及HTTPS api.github.com連線，已移除dev loopback WebSocket；保留既有inline style。2026-12-17實測HTTPS回應有HSTS，未觀測到X-Content-Type-Options、HTTP Referrer-Policy或可用於frame-ancestors的HTTP CSP／Frame Protection Header。GitHub Pages未提供本專案可自訂的HTTP response headers；meta referrer-policy為no-referrer，meta CSP不能取代frame-ancestors。第三方授權文字及Dexie NOTICE隨網站靜態資源提供；不宣稱缺失的HTTP Header已生效。本專案不新增MIT授權。

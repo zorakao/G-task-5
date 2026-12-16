@@ -2,11 +2,15 @@
 
 **Watch your code come to life.**
 
+## 🌐 Live Demo
+
+**[開啟 Code Aquarium](https://zorakao.github.io/G-task-5/)** — 無須安裝或登入，直接在瀏覽器使用。僅支援公開 GitHub Repository；不需 GitHub Token。資料保存在目前瀏覽器的 IndexedDB，不會與本機開發網址或其他裝置自動同步。匿名 GitHub API 受共用額度與 60 秒同步冷卻限制；Playwright WebKit 不等同實體 Safari 驗收。
+
 將公開 GitHub 專案的開發活動，轉化成會成長的像素水族箱，讓寫程式的每一步都有看得見的回饋。
 
 ![V1.1.0 C2 Hybrid／Moonlight（Fixture）](docs/images/v110-c2-workspace.png)
 
-> V1.1.0正式Renderer、C2背景與C+月光；本張為隔離Fixture，不是真實GitHub活動。原始碼與本機執行交付，沒有網站部署。
+> V1.1.0正式Renderer、C2背景與C+月光；本張為隔離Fixture，不是真實GitHub活動；可透過上方正式網站體驗。
 
 ## 💡 解決什麼問題與目標使用者
 
@@ -138,7 +142,7 @@ ChatGPT 協助產品構想、需求分析、規劃與審查；Codex 協助技術
 
 | 情境 | 連線與送出資料 |
 |---|---|
-| 產品載入 | 啟動時的本機網址及本身靜態資源，預設127.0.0.1:5173或4173。 |
+| 產品載入 | 正式網站 `https://zorakao.github.io/G-task-5/` 或本機127.0.0.1:5173／4173，載入該 origin 提供的靜態資源。 |
 | GitHub 同步 | 匿名HTTPS GET https://api.github.com/repos/{owner}/{repo} 及 /issues、/commits、/pulls、/actions/runs；送出repo路徑、分支、時間游標、狀態／排序／事件與分頁筆數、JSON Accept header。credentials omit，不帶Token、不寫GitHub，拒絕redirect。 |
 | 主動點擊來源 | 新頁開啟 https://github.com/... ，該頁適用自身登入／隱私政策。 |
 | 開發模式熱更新 | Vite與同機dev server使用WebSocket HMR（loopback port）；正式build不啟動HMR。 |
@@ -153,7 +157,7 @@ GitHub會收到正常連線的來源IP與瀏覽器資訊；產品沒有追蹤、
 - 魚種與階段、XP、合併PR識別、裝飾、初始化結算；獎勵資源、應發／實發XP、原因、UTC日期與批次；活動的發生及首次觀測時間。
 - 各來源狀態、游標、缺口、錯誤、最後成功時間；請求／冷卻／額度與恢復時間；主題、光照、顯示模式、同步頻率與動畫偏好。
 
-API原始回應可能含更多公開資料，驗證後不保存Issue body、作者Email或完整原始回應。資料僅在本機；localhost、127.0.0.1、不同port及日後站點皆是不同origin，不自動遷移。清除瀏覽器資料、私密模式或空間回收可能失去進度，沒有備份／雲端／跨裝置恢復。本機移除／清除有確認，不影響GitHub。
+API原始回應可能含更多公開資料，驗證後不保存Issue body、作者Email或完整原始回應。資料僅在本機；localhost、127.0.0.1、不同port及GitHub Pages站點皆是不同origin，不自動遷移。清除瀏覽器資料、私密模式或空間回收可能失去進度，沒有備份／雲端／跨裝置恢復。本機移除／清除有確認，不影響GitHub。
 
 ## ✅ 測試與已知限制
 

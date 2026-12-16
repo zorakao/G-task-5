@@ -23,13 +23,13 @@
       "path": "CHANGELOG.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "daedc46e47ccb3d479d5c936568ea8734d427ea0a4ec4f678027f974d8207a71"
+      "sha256": "3583a2cc237dd550cdb647ffb2f14947707d963b7d36fdaf45ea74d6a89352b7"
     },
     {
       "path": "README.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "8a603a133f370169f0d084d2b86f34393721b817f4569e8f97bfc1b78eb35abf"
+      "sha256": "ff29ff40c3dec777c3c41d86dd2676dd5231fb0c952108a7dfc9bd6baec20d93"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -41,25 +41,25 @@
       "path": "docs/ASSET_SOURCES.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "ac03f774c833dc61acec8ff9f22bfa683917cc10f5bb51ab24145d6d58ffe67d"
+      "sha256": "8f4512e5a2fcf4f2453082bbe4039bf4cc2d596e2a26adb1cf634ea10c24554d"
     },
     {
       "path": "docs/FEATURES.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "121fc7736809b0838a1cf9f43202a79f5a91c42e46ef1f31aa84968f0899bbd5"
+      "sha256": "daa87f9a92b8e158a6a04f201f86d74796c7c95614188bc5304311f78df4f4bf"
     },
     {
       "path": "docs/SECURITY_REVIEW.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "f318587695bf7970c3d933c5f66f63be00585cd6bdf29bcc9c72d7c9adedded1"
+      "sha256": "2ff21ce56c2bedb301651cdc9f2480402c72156b0a27578a3897c8e7d81c8cc1"
     },
     {
       "path": "docs/TESTING.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "1b22224dad75485d4f149501c95b6b863eba39844d2bbd805fe27dfcf9841e30"
+      "sha256": "15361bcd5d859d7a09157848f0495b7bfb709c3a162f6faa1df2edf6de492bcc"
     },
     {
       "path": "docs/images/aquarium-fixture.png",

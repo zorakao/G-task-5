@@ -15,3 +15,7 @@
 
 Initial local GitHub dashboard, six fish species and growth, XP ledger, decorations,
 independent appearance, fish guide and shared sync cooldown countdown.
+
+## GitHub Pages deployment（V1.1.0 發布後配置）
+
+先前「No deployed website」記載的是v1.1.0標籤當時狀態；後續公開Repository以獨立部署Commit啟用GitHub Pages `/G-task-5/` 子路徑、GitHub Actions驗證與靜態發布；產品版本、已凍結功能／美術及原有v1.1.0 Tag均維持不變。
