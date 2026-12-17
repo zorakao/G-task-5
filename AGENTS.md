@@ -1,22 +1,22 @@
-# Code Aquarium — Contributor Guide
+# Code Aquarium — 協作者指南
 
-- Product: local-first read-only public GitHub aquarium, version1.1.0.
-- Read README.md, docs/ARCHITECTURE.md, docs/FEATURES.md and docs/TESTING.md.
-- npm ci; npm run typecheck; npm run lint; npm run test; npm run build.
-- npm run test:e2e starts its own isolated server; reports go to ignored artifacts.
-- Use Node.js24 and locked npm dependencies. Do not add services without approval.
-- Runtime network is anonymous HTTPS GET api.github.com only, with credentials omitted.
-- Validate URLs and external schemas; render titles as text, never unsafe HTML/eval.
-- Never read other tools' credentials or write secrets into files/logs/IndexedDB.
-- Keep API budget,60-second cooldown, XP deduplication and atomic game writes intact.
-- Preserve native fullscreen, the same Scene/Canvas,960×600 backing and fish coordinates.
-- C2 background+C+Moonlight is approved; keep fish/decor assets and850ms lighting.
-- Support reduced motion, keyboard focus, touch and responsive layouts.
-- Separate mock/native browser tests and actual device UAT; never promote untested to PASS.
-- Tests must use fresh contexts/Fixture, not the user's browser data.
-- Keep generated artifacts, credentials and unlisted files out of Git.
-- public-files.json is the finite reviewed inventory; update hashes after approved edits.
-- python3 scripts/validate-public.py checks inventory, references and public history.
-- No deployment, paid services, force push, history rewrite or visibility changes by default.
-- Project source/assets retain applicable rights; third-party dependencies keep their licenses.
-- React warning remains unresolved; GPU/new-background physical phone/Safari are not verified.
+- 產品：本機優先、匿名唯讀的公開 GitHub 水族箱，版本 1.1.0。
+- 開始前閱讀 README.md、docs/ARCHITECTURE.md、docs/FEATURES.md 與 docs/TESTING.md。
+- 執行 `npm ci`、`npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`。
+- `npm run test:e2e` 會啟動隔離伺服器；報告寫入已忽略的產物目錄。
+- 使用 Node.js 24 與鎖定版本的 npm 依賴；未經核准不得新增服務。
+- 產品執行時僅匿名以 HTTPS GET 連線至 api.github.com，不附帶登入憑證。
+- 驗證網址與外部資料結構；標題以文字呈現，不使用不安全的 HTML 或 `eval`。
+- 不讀取其他工具的憑證，也不將機密寫入檔案、日誌或 IndexedDB。
+- 維持 API 請求預算、60 秒冷卻、XP 去重及遊戲資料的原子寫入。
+- 維持原生全螢幕、同一個 Scene／Canvas、960×600 繪圖緩衝區與魚隻座標。
+- C2 背景與 C+ 月光已核准；保留魚與裝飾素材及 850 毫秒光照過渡。
+- 支援減少動態效果、鍵盤焦點、觸控及響應式版面。
+- 區分模擬／原生瀏覽器測試與實體裝置人工驗收；未測項目不得標為 PASS。
+- 測試使用全新瀏覽器環境與模擬資料，不碰觸使用者的瀏覽器資料。
+- 產生的檔案、憑證及未列入清單的檔案不得加入 Git。
+- `public-files.json` 是經審查的有限檔案清單；核准修改後需更新雜湊。
+- `python3 scripts/validate-public.py` 檢查清單、文件引用與公開歷史。
+- 未另獲授權時，不部署、不使用付費服務、不強制推送、不重寫歷史，也不改變可見性。
+- 原始碼與素材保留適用權利；第三方依賴遵循各自授權條款。
+- React 警告仍未解決；GPU、新背景實體手機與實際 Safari 尚未驗證。

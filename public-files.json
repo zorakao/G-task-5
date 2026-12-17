@@ -17,13 +17,13 @@
       "path": "AGENTS.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "6fb6dc20a806fc05b496a1ad031d6dcbd7df861afd75ade121f3eacdfaf89c7c"
+      "sha256": "5289212851a76312e019e9bae60262febbaa368e62e58fd4434037e9699cb259"
     },
     {
       "path": "CHANGELOG.md",
       "class": "B",
       "reviewedDerivative": true,
-      "sha256": "3583a2cc237dd550cdb647ffb2f14947707d963b7d36fdaf45ea74d6a89352b7"
+      "sha256": "5e09b6cb3ea7e9879e9f92b262e25adfe3ec4c234b6f69bc4b75746e2207988c"
     },
     {
       "path": "README.md",

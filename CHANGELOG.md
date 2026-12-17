@@ -1,21 +1,20 @@
-# Changelog
+# 版本變更紀錄
 
-## 1.1.0 — Immersive Aquarium Update · 2026-12-16
+## 1.1.0 — 沉浸式水族箱更新 · 2026-12-16
 
-- Native aquarium fullscreen with16:10 contain, the same Canvas and uninterrupted animation.
-- Subtle controls: mouse idle hide, hover/focus pin, touch-visible and reduced-motion support.
-- Immersive fullscreen removes dashboard status/XP; fish detail remains available, with backdrop dismiss.
-- Expected internal sync cancellation no longer becomes a failure; genuine API errors remain visible.
-- Aquarium-lighting letterbox follows Daylight/Moonlight independently of Dashboard Theme.
-- Refined high-detail C2 background with existing lavender moonlight; fish, rules and storage unchanged.
-- Known limits: unresolved React development warning; GPU/new C2 physical phone/native Safari not verified.
-- Source-code Repository release only. No deployed website or new service.
+- 新增原生水族箱全螢幕，使用 16:10 等比例留邊，保留同一個 Canvas 與連續動畫。
+- 控制按鈕採低干擾設計：滑鼠閒置時隱藏、移入或取得焦點時保持顯示；支援觸控常駐及減少動態效果。
+- 全螢幕時隱藏儀表板狀態與 XP 資訊；仍可查看魚隻詳情，並可點擊背景關閉視窗。
+- 預期的內部同步取消不再顯示為失敗；真正的 API 錯誤仍會提示。
+- 水族箱留邊跟隨日光／月光設定，與儀表板明／暗主題獨立。
+- 採用細節更豐富的 C2 背景與既有淡紫月光；魚隻、規則及儲存方式不變。
+- 已知限制：React 開發模式警告尚未解決；GPU、新 C2 背景的實體手機及實際 Safari 尚未驗證。
+- 此版本當時僅發布原始碼儲存庫，尚未部署網站或新增服務。
 
 ## 1.0.0
 
-Initial local GitHub dashboard, six fish species and growth, XP ledger, decorations,
-independent appearance, fish guide and shared sync cooldown countdown.
+初版提供本機 GitHub 開發儀表板、六種魚與成長階段、XP 帳本、裝飾、獨立外觀設定、魚類圖鑑，以及手動／自動同步共用的冷卻倒數。
 
-## GitHub Pages deployment（V1.1.0 發布後配置）
+## GitHub Pages 部署（1.1.0 發布後配置）
 
-先前「No deployed website」記載的是v1.1.0標籤當時狀態；後續公開Repository以獨立部署Commit啟用GitHub Pages `/G-task-5/` 子路徑、GitHub Actions驗證與靜態發布；產品版本、已凍結功能／美術及原有v1.1.0 Tag均維持不變。
+前述「尚未部署網站」記載的是 v1.1.0 標籤當時的狀態。後續公開儲存庫以獨立部署 Commit 啟用 GitHub Pages `/G-task-5/` 子路徑、GitHub Actions 驗證與靜態發布；產品版本、已凍結功能與美術、原有 v1.1.0 Tag 均維持不變。
