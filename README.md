@@ -1,4 +1,4 @@
-# 🐠 Code Aquarium V1.1.0 — Immersive Aquarium Update
+# 🐠 Code Aquarium
 
 **Watch your code come to life.**
 
